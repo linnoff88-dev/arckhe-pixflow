@@ -14,7 +14,7 @@ export const RemotionRoot = () => {
       id="Movie"
       component={Movie}
       defaultProps={{ spec: EMPTY_SPEC }}
-      // dimensões e duração derivam do movie spec recebido via --props
+      // dimensões e duraçêo derivam do movie spec recebido via --props
       calculateMetadata={({ props }) => {
         const spec = props.spec || EMPTY_SPEC;
         const L = computeLayout(spec);

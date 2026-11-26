@@ -1,11 +1,11 @@
 # 05 — Light Leaks e Overlays
 
-> Família: Overlay · Ferramenta: GLSL (blend WebGL) / FFmpeg blend=screen · Dificuldade: 2 · Versão: ambos
+> Família: Overlay · Ferramenta: GLSL (blend WebGL) / FFmpeg blend=screen · Dificuldade: 2 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
 
-**Light leak** é o vazamento de luz na película (clarões alaranjados/coloridos que entram nas bordas do quadro). **Overlays** em geral são camadas sobrepostas em modo de blending aditivo/screen: leaks, riscos de filme, sujeira de lente, letterbox, punch holes, cue marks.
+**Light leak** é o vazamento de luz na película (clarões alaranjados/coloridos que entram nas bordas do quadro). **Overlays** em geral sêo camadas sobrepostas em modo de blending aditivo/screen: leaks, riscos de filme, sujeira de lente, letterbox, punch holes, cue marks.
 
 **Recria do PixFlow:** Real Light Leaks, Luminous Light Leak Transitions, Punch Hole Overlays, Letterbox Film Frame, Cue Marks, Film Frame.
 
@@ -18,15 +18,15 @@ O segredo de todos é o **blend mode**: `screen` ou `add` fazem o preto do overl
 | Modo | Fórmula | Uso |
 |---|---|---|
 | **Add** (linear dodge) | `result = base + overlay` | Leaks intensos, faíscas; pode estourar (clamp em 1) |
-| **Screen** | `result = 1 - (1-base)*(1-overlay)` | Padrão para light leaks — clareia sem estourar, preto = transparente |
+| **Screen** | `result = 1 - (1-base)*(1-overlay)` | Padrêo para light leaks — clareia sem estourar, preto = transparente |
 
-Screen é o mais usado: matematicamente nunca passa de 1.0, então preserva detalhe nas altas-luzes.
+Screen é o mais usado: matematicamente nunca passa de 1.0, entêo preserva detalhe nas altas-luzes.
 
 ---
 
 ## Caminho 1 — Overlay via WebGL (Three.js)
 
-Para integrar o leak na mesma cadeia do parallax/grão, blendando dentro do shader.
+Para integrar o leak na mesma cadeia do parallax/grêo, blendando dentro do shader.
 
 ### Light leak como vídeo/textura sobreposta
 
@@ -65,12 +65,12 @@ const leakPass = new ShaderPass({
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: leakFrag,
 });
-composer.addPass(leakPass);   // ANTES do grão, DEPOIS da LUT (ver ordem em [[04-grain-luts-colorgrade]])
+composer.addPass(leakPass);   // ANTES do grêo, DEPOIS da LUT (ver ordem em [[04-grain-luts-colorgrade]])
 ```
 
 ### Light leak PROCEDURAL (sem asset)
 
-Quando não quer footage: um clarão animado gerado em GLSL (gradiente radial colorido pulsando nas bordas).
+Quando nêo quer footage: um clarêo animado gerado em GLSL (gradiente radial colorido pulsando nas bordas).
 
 ```glsl
 // procedural leak — adicionar dentro do leak.frag no lugar de texture2D(uLeak,...)
@@ -79,8 +79,8 @@ vec3 proceduralLeak(vec2 uv){
   // foco do leak entra pela borda, oscilando
   vec2 src = vec2(1.1 + 0.1*sin(uTime*0.5), 0.3 + 0.4*sin(uTime*0.3));
   float d = distance(uv, src);
-  float glow = smoothstep(0.9, 0.0, d);            // clarão
-  glow *= 0.5 + 0.5 * sin(uTime * 0.8);            // pulsação
+  float glow = smoothstep(0.9, 0.0, d);            // clarêo
+  glow *= 0.5 + 0.5 * sin(uTime * 0.8);            // pulsaçêo
   vec3 tint = vec3(1.0, 0.55, 0.2);                 // laranja quente
   return tint * glow;
 }
@@ -104,11 +104,11 @@ ffmpeg -i cena.mp4 -i lightleak.mov -filter_complex \
 
 - `all_mode=screen` — o blend correto para leaks.
 - `colorchannelmixer=aa=0.7` — reduz a intensidade do leak (alpha global).
-- `scale` — garante que o leak case com a resolução da cena.
+- `scale` — garante que o leak case com a resoluçêo da cena.
 
 **Add em vez de screen** (mais estourado): `all_mode=addition`.
 
-**Light leak como transição** (entra no corte entre cenas): faça o leak cobrir o quadro inteiro (clarão branco) exatamente no ponto de corte — ver encadeamento em [[02-transicoes]].
+**Light leak como transiçêo** (entra no corte entre cenas): faça o leak cobrir o quadro inteiro (clarêo branco) exatamente no ponto de corte — ver encadeamento em [[02-transicoes]].
 
 ### Letterbox / film frame / punch holes
 
@@ -172,12 +172,12 @@ Footage para blend **screen** deve ser filmado/exportado sobre **fundo preto**. 
 | Param | Faixa | Efeito |
 |---|---|---|
 | Intensidade (`uIntensity` / `aa` / opacity) | 0.4–0.8 | Quanto o leak aparece. Acima disso lava a imagem |
-| Posição do clarão | borda | Leaks entram pelas bordas/cantos, raramente pelo centro |
+| Posiçêo do clarêo | borda | Leaks entram pelas bordas/cantos, raramente pelo centro |
 | Cor (tint) | laranja/dourado | Quente é o clássico de película; frio para sci-fi |
-| Timing | picos curtos | Leaks pulsam, não ficam constantes |
+| Timing | picos curtos | Leaks pulsam, nêo ficam constantes |
 
 - **Sutileza.** Um leak suave nas sombras dá calor de película; um leak forte vira "filtro de Instagram 2014". Mantenha 0.4–0.7.
 - **Quente combina com pele.** Leaks dourados/alaranjados nas bordas valorizam retratos e a hora dourada.
-- **Pulse, não trave.** Leak constante denuncia overlay. Anime intensidade/posição (procedural) ou use footage que já oscila.
-- **Use também como transição.** Um clarão branco no ponto de corte esconde a emenda entre cenas ([[02-transicoes]]).
-- **Ordem na pilha:** LUT → light leak → grão (ver [[04-grain-luts-colorgrade]]). Leak entra sobre a imagem já corrigida; grão por cima de tudo.
+- **Pulse, nêo trave.** Leak constante denuncia overlay. Anime intensidade/posiçêo (procedural) ou use footage que já oscila.
+- **Use também como transiçêo.** Um clarêo branco no ponto de corte esconde a emenda entre cenas ([[02-transicoes]]).
+- **Ordem na pilha:** LUT → light leak → grêo (ver [[04-grain-luts-colorgrade]]). Leak entra sobre a imagem já corrigida; grêo por cima de tudo.

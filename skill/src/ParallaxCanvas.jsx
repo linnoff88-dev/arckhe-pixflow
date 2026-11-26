@@ -86,7 +86,7 @@ export const ParallaxCanvas = ({ image, depth, camera, effects, durationInFrames
         const depthTex = makeTexture(gl, depthEl);
         stateRef.current = { program: prog, locs, imgTex, depthTex };
         // CRÍTICO: desenhar JÁ, antes de liberar a captura. O delayRender segura o
-        // carregamento, mas não o redesenho — sem isto, o 1º frame da cena sai PRETO
+        // carregamento, mas nêo o redesenho — sem isto, o 1º frame da cena sai PRETO
         // ("piscar" em toda troca, intercalado entre os workers do Remotion).
         drawRef.current();
         continueRender(handle);

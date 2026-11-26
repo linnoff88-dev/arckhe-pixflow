@@ -1,6 +1,6 @@
 # 03 — Partículas e Atmosfera
 
-> Família: Partícula / Atmosfera · Ferramenta: Three.js Points/instancing + GLSL, FFmpeg p/ overlays · Dificuldade: 3-4 · Versão: ambos
+> Família: Partícula / Atmosfera · Ferramenta: Three.js Points/instancing + GLSL, FFmpeg p/ overlays · Dificuldade: 3-4 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
@@ -11,7 +11,7 @@ Camada de partículas e clima sobre a cena: **poeira** flutuando na luz, **fuma�
 
 ## Técnica geral
 
-Cada partícula tem posição, velocidade, vida, tamanho e opacidade. Em Three.js, milhares delas vivem num único `THREE.Points` (BufferGeometry) renderizado em uma chamada — performático. A aparência (forma, brilho, fade) é controlada por um `ShaderMaterial` com **blending aditivo** (luz soma) ou **screen-like** (fumaça).
+Cada partícula tem posiçêo, velocidade, vida, tamanho e opacidade. Em Three.js, milhares delas vivem num único `THREE.Points` (BufferGeometry) renderizado em uma chamada — performático. A aparência (forma, brilho, fade) é controlada por um `ShaderMaterial` com **blending aditivo** (luz soma) ou **screen-like** (fumaça).
 
 ---
 
@@ -113,7 +113,7 @@ void main() {
   // disco suave (sem textura): falloff radial gaussiano
   float disk = smoothstep(0.5, 0.0, d);
 
-  // cintilação leve (twinkle) por partícula
+  // cintilaçêo leve (twinkle) por partícula
   float tw = 0.7 + 0.3 * sin(vSeed * 6.0);
 
   float a = disk * vAlpha * uOpacity * tw;
@@ -133,7 +133,7 @@ No loop: `points.material.uniforms.uTime.value = t;` a cada frame.
 |---|---|---|---|---|---|---|
 | **Poeira** | 1500–3000 | 2–6 px | Additive | quente `#ffeecc` | 0.02–0.04 | disco (sem) |
 | **Bokeh** | 60–200 | 30–80 px | Additive | branco/dourado | 0.005 | disco grande, alpha baixo |
-| **Fumaça leve** | 200–500 | 80–200 px | Normal (screen-like) | cinza `#888` | 0.05, expansão | textura orgânica |
+| **Fumaça leve** | 200–500 | 80–200 px | Normal (screen-like) | cinza `#888` | 0.05, expansêo | textura orgânica |
 | **Faíscas** | 300–800 | 1–4 px | Additive | laranja `#ff7722` | gravidade + vel. alta | trail/linha |
 
 ### Poeira na luz (o mais usado)
@@ -152,7 +152,7 @@ Poucas partículas, grandes, alpha baixo, com leve foco/desfoco. No fragment, al
 
 ### Faíscas (com gravidade e vida)
 
-Adicione um atributo `aVel` e `aLife`; no vertex, integre `p += aVel * uTime` e aplique gravidade `p.y -= 0.5*g*t*t`. No fragment, fade pela vida. Alongue o ponto na direção da velocidade para virar "trail".
+Adicione um atributo `aVel` e `aLife`; no vertex, integre `p += aVel * uTime` e aplique gravidade `p.y -= 0.5*g*t*t`. No fragment, fade pela vida. Alongue o ponto na direçêo da velocidade para virar "trail".
 
 ### Fumaça leve
 
@@ -164,12 +164,12 @@ Use sprites de textura orgânica (nuvem com alpha), blending `NormalBlending`, e
 
 Regra prática:
 
-| Situação | Escolha | Por quê |
+| Situaçêo | Escolha | Por quê |
 |---|---|---|
-| Poeira, bokeh, faíscas, neve, partículas geométricas | **Simular (Three.js)** | Controle total, profundidade real (responde ao parallax/câmera), resolução livre, sem custo de asset |
-| **Fumaça densa, fogo, fluido volumétrico, explosão** | **Overlay de vídeo real (ProRes)** | Simulação volumétrica boa exige Blender Cycles/fluid sim — caro. Footage real fica melhor mais rápido |
+| Poeira, bokeh, faíscas, neve, partículas geométricas | **Simular (Three.js)** | Controle total, profundidade real (responde ao parallax/câmera), resoluçêo livre, sem custo de asset |
+| **Fumaça densa, fogo, fluido volumétrico, explosêo** | **Overlay de vídeo real (ProRes)** | Simulaçêo volumétrica boa exige Blender Cycles/fluid sim — caro. Footage real fica melhor mais rápido |
 | Light leaks orgânicos | **Overlay** | Ver [[05-light-leaks-overlays]] |
-| Partículas que precisam reagir ao depth/câmera da cena | **Simular** | Overlay é 2D flat, não tem paralaxe |
+| Partículas que precisam reagir ao depth/câmera da cena | **Simular** | Overlay é 2D flat, nêo tem paralaxe |
 
 ### Overlay de vídeo real via FFmpeg (blend=screen)
 
@@ -192,6 +192,6 @@ ffmpeg -i cena.mp4 -i fumaca_prores.mov -filter_complex \
 - **Profundidade vende.** Varie tamanho e opacidade por `z` — partículas próximas maiores e desfocadas, distantes pequenas e nítidas. Sem isso, vira "chuva de pixels" plana.
 - **Pouca opacidade, muita quantidade.** Poeira boa é quase invisível individualmente; o conjunto é que dá atmosfera.
 - **Cor puxa do plano.** Combine `uColor` com a luz dominante da foto (quente ao pôr do sol, fria à noite).
-- **Bokeh + light leak + grão** juntos = aquele plano "anúncio de perfume". Empilhe com [[04-grain-luts-colorgrade]] e [[05-light-leaks-overlays]].
-- **Twinkle sutil.** A cintilação no fragment (`tw`) evita que partículas pareçam estáticas/CGI.
-- **Não cubra o sujeito.** Mantenha a densidade alta nas bordas/cantos e rala no centro onde está o foco.
+- **Bokeh + light leak + grêo** juntos = aquele plano "anúncio de perfume". Empilhe com [[04-grain-luts-colorgrade]] e [[05-light-leaks-overlays]].
+- **Twinkle sutil.** A cintilaçêo no fragment (`tw`) evita que partículas pareçam estáticas/CGI.
+- **Nêo cubra o sujeito.** Mantenha a densidade alta nas bordas/cantos e rala no centro onde está o foco.

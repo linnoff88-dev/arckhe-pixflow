@@ -9,14 +9,14 @@
 
 ## Shot 1 (0:00 - 0:01)
 - **Plano:** Wide shot, estabelecendo o cenário.
-- **Câmera:** Dolly out e leve tilt down, revelando a vastidão da paisagem.
+- **Câmera:** Dolly out e leve tilt down, revelando a vastidêo da paisagem.
 - **Velocidade:** Média.
 - **Enquadramento:** Dois grandes veículos voadores orgânicos (águas-vivas/dirigíveis) pairando sobre ilhas rochosas e águas azul-turquesa.
-- **Transição IN:** Corte seco. **Mood:** Majestoso, fantástico.
+- **Transiçêo IN:** Corte seco. **Mood:** Majestoso, fantástico.
 
 ## Shot 2 (0:01 - 0:02)
 - **Plano:** Close-up. **Câmera:** Estática, push-in muito sutil. **Velocidade:** Lenta.
-- **Enquadramento:** Rosto de uma jovem Na'vi, pele azul, olhos amarelos, expressão preocupada; planta bioluminescente à direita.
+- **Enquadramento:** Rosto de uma jovem Na'vi, pele azul, olhos amarelos, expressêo preocupada; planta bioluminescente à direita.
 - **Mood:** Preocupado, íntimo.
 
 ## Shot 3 (0:02 - 0:03)
@@ -58,26 +58,26 @@
 
 ---
 
-> **[ … shots 15–76 seguem o mesmo formato — closes (push-in), wides (crane/aerial), ação (handheld),
-> tracking de Ikran, e as legendas de diálogo: "Você não pode viver assim, nesse ódio!", "As crianças!",
-> "Então, vamos achar outro caminho." etc. Ver o `build.mjs` para o mapeamento de cada um. ] **
+> **[ … shots 15–76 seguem o mesmo formato — closes (push-in), wides (crane/aerial), açêo (handheld),
+> tracking de Ikran, e as legendas de diálogo: "Você nêo pode viver assim, nesse ódio!", "As crianças!",
+> "Entêo, vamos achar outro caminho." etc. Ver o `build.mjs` para o mapeamento de cada um. ] **
 
 ---
 
 ## Shot 77 (2:21) — Logo "AVATAR / FOGO E CINZAS / TRAILER OFICIAL" em chamas. Fade in/out.
-## Shot 78 (2:28) — Tela preta com créditos de produção. Fade out.
+## Shot 78 (2:28) — Tela preta com créditos de produçêo. Fade out.
 
 ---
 
 ## RESUMO GERAL DE PADRÕES
-- **78 shots**, média ~1.9 s/shot, **~31 cortes/min** (ritmo rápido de ação/aventura).
-- **Movimentos dominantes:** Dolly/Tracking (seguir), Push-in/Zoom (emoção), Pan/Tilt (revelar), Crane/Aerial (escala), Estática (peso).
-- **Arco:** teaser rápido → mundo/maravilha → personagens/emoção → ameaça/destruição → clímax → declaração final → logo.
+- **78 shots**, média ~1.9 s/shot, **~31 cortes/min** (ritmo rápido de açêo/aventura).
+- **Movimentos dominantes:** Dolly/Tracking (seguir), Push-in/Zoom (emoçêo), Pan/Tilt (revelar), Crane/Aerial (escala), Estática (peso).
+- **Arco:** teaser rápido → mundo/maravilha → personagens/emoçêo → ameaça/destruiçêo → clímax → declaraçêo final → logo.
 - **Velocidades:** normal/rápida predomina; câmera lenta em momentos de impacto/fala.
 
 ## RECEITA PARA RECRIAR
-- **Composição:** ~20% wide/estabelecimento, ~30% médio, ~40% close, ~10% extreme close.
-- **Movimento por tipo:** wide → dolly out/crane up/tracking; médio → dolly in/out, tracking, handheld; close → push-in (emoção); extreme → push-in sutil.
-- **Duração:** ação 0.5–1.5s; mundo/emoção 2–4s; fala/impacto 3–5s (lenta); logo 4–8s; média ~2s.
-- **Ordem:** teaser → mundo → personagens → apostas/destruição → clímax → declaração → título/créditos.
+- **Composiçêo:** ~20% wide/estabelecimento, ~30% médio, ~40% close, ~10% extreme close.
+- **Movimento por tipo:** wide → dolly out/crane up/tracking; médio → dolly in/out, tracking, handheld; close → push-in (emoçêo); extreme → push-in sutil.
+- **Duraçêo:** açêo 0.5–1.5s; mundo/emoçêo 2–4s; fala/impacto 3–5s (lenta); logo 4–8s; média ~2s.
+- **Ordem:** teaser → mundo → personagens → apostas/destruiçêo → clímax → declaraçêo → título/créditos.
 - **Estilo geral:** "cinematic, vibrant, bioluminescent, epic fantasy, high detail, film grain, depth layers".

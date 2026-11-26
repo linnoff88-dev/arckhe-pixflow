@@ -83,13 +83,13 @@ camera_default: { type: ken_burns, intensity: 0.35, easing: linear }
 ```
 
 Câmera: combine `ken_burns` com micro `handheld` para parecer fita amadora.
-Transição típica: `glitch_cut` ou `dip_to_black`.
+Transiçêo típica: `glitch_cut` ou `dip_to_black`.
 
 ---
 
 ## 3. `sci-fi-cyberpunk`
 
-**Vibe:** noite neon, chuva, smog, HUD. Ciano + magenta, bloom forte, aberração.
+**Vibe:** noite neon, chuva, smog, HUD. Ciano + magenta, bloom forte, aberraçêo.
 Inspirado nos packs HUD / cyberpunk do PixFlow.
 
 **Prompt de imagem (base):** exemplo 6.3 de `01-prompt-imagem-base.md`.
@@ -108,7 +108,7 @@ effects:
 camera_default: { type: orbit, intensity: 0.5, easing: easeInOut }
 ```
 
-Overlay opcional: `light_leak` ciano (`leak_neon`). Transição típica:
+Overlay opcional: `light_leak` ciano (`leak_neon`). Transiçêo típica:
 `glitch_cut`, `whip_pan`, `light_leak_wipe`.
 
 ---
@@ -134,7 +134,7 @@ effects:
 camera_default: { type: float, intensity: 0.3, easing: easeInOut }
 ```
 
-Câmera: `float` ou `pull_out` muito lento. Transição típica: `crossfade`
+Câmera: `float` ou `pull_out` muito lento. Transiçêo típica: `crossfade`
 longo (1.5–2s) ou `dip_to_white`.
 
 ---
@@ -160,17 +160,17 @@ effects:
 camera_default: { type: static, intensity: 0.0 }
 ```
 
-Câmera: `static` ou `pan` muito lento; o drama vem da fumaça e do grain, não do
-movimento. Transição típica: `dip_to_black`, `cut` seco.
+Câmera: `static` ou `pan` muito lento; o drama vem da fumaça e do grain, nêo do
+movimento. Transiçêo típica: `dip_to_black`, `cut` seco.
 
 ---
 
 ## 6. `acao-epico`
 
 **Vibe:** grandioso, quente, fumaça e embers, god rays, contraste alto.
-Inspirado em Action FX Pro do PixFlow (fogo, explosão, fumaça).
+Inspirado em Action FX Pro do PixFlow (fogo, explosêo, fumaça).
 
-**Prompt de imagem (base):** exemplos 6.5 (paisagem) ou 6.7 (ação) de
+**Prompt de imagem (base):** exemplos 6.5 (paisagem) ou 6.7 (açêo) de
 `01-prompt-imagem-base.md`. Modificadores: `dramatic god rays through smoke`,
 `floating embers`, `warm orange and deep teal`, `epic`, `--ar 2.39:1`.
 
@@ -188,7 +188,7 @@ effects:
 camera_default: { type: push_in, intensity: 0.6, easing: easeOut }
 ```
 
-Câmera: `push_in` enérgico ou `whip_pan` nas transições. Transição típica:
+Câmera: `push_in` enérgico ou `whip_pan` nas transições. Transiçêo típica:
 `whip_pan`, `zoom_blur`, `light_leak_wipe` quente.
 
 ---
@@ -198,7 +198,7 @@ Câmera: `push_in` enérgico ou `whip_pan` nas transições. Transição típica
 1. Defina a **paleta** (e o LUT `.cube` correspondente em `docs/efeitos/lut/`).
 2. Escolha **2–4 efeitos** que definem a textura (grain + 1 óptico + 1 overlay).
 3. Defina o **estilo de câmera** default coerente com a vibe (lento p/
-   contemplativo, enérgico p/ ação).
+   contemplativo, enérgico p/ açêo).
 4. Escreva o **bloco de prompt de imagem** seguindo `01-prompt-imagem-base.md`
    (sempre com os 3 planos + névoa/DOF).
 5. Registre no índice deste arquivo e dê um `id` curto em kebab-case.

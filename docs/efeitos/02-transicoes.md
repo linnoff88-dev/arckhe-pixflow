@@ -1,20 +1,20 @@
 # 02 — Transições Cinematográficas
 
-> Família: Transição · Ferramenta: Three.js/GLSL + Remotion · Dificuldade: 2-3 · Versão: ambos
+> Família: Transiçêo · Ferramenta: Three.js/GLSL + Remotion · Dificuldade: 2-3 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
 
-Transições conectam duas cenas (ou dois planos de [[01-parallax-2.5d]]) com um efeito visual em vez de um corte seco. O padrão da indústria open-source é **[GL Transitions](https://gl-transitions.com/)**: cada transição é um fragment shader que recebe duas texturas (`from`, `to`) e um `progress` 0→1 e retorna o pixel misturado.
+Transições conectam duas cenas (ou dois planos de [[01-parallax-2.5d]]) com um efeito visual em vez de um corte seco. O padrêo da indústria open-source é **[GL Transitions](https://gl-transitions.com/)**: cada transiçêo é um fragment shader que recebe duas texturas (`from`, `to`) e um `progress` 0→1 e retorna o pixel misturado.
 
 **Recria do PixFlow:** Bold/Artistic/Smooth Transitions, Brush Stroke, Broken Glass, Glitch Titles, Optic FX Prism, Luminous Light Leak Transitions.
 
-## Convenção GL Transitions
+## Convençêo GL Transitions
 
 Todo shader desta página segue a assinatura do GL Transitions:
 
 ```glsl
-// uniforms padrão (declarados uma vez no host)
+// uniforms padrêo (declarados uma vez no host)
 uniform sampler2D from;     // cena de saída
 uniform sampler2D to;       // cena de entrada
 uniform float progress;     // 0.0 = só "from", 1.0 = só "to"
@@ -24,7 +24,7 @@ varying vec2 vUv;
 vec4 getFromColor(vec2 uv){ return texture2D(from, uv); }
 vec4 getToColor(vec2 uv){ return texture2D(to, uv); }
 
-// cada transição implementa:
+// cada transiçêo implementa:
 vec4 transition(vec2 uv);
 
 void main(){ gl_FragColor = transition(vUv); }
@@ -39,14 +39,14 @@ void main(){ gl_FragColor = transition(vUv); }
 
 ## 1. Glitch (digital corruption)
 
-**Técnica:** divide a imagem em faixas horizontais; desloca cada faixa em X por um valor aleatório que cresce no meio da transição; soma RGB split. Recria PX-Glitch / Data Glitch Overlay.
+**Técnica:** divide a imagem em faixas horizontais; desloca cada faixa em X por um valor aleatório que cresce no meio da transiçêo; soma RGB split. Recria PX-Glitch / Data Glitch Overlay.
 
 ```glsl
-// progress 0..1; pico de corrupção em progress=0.5
+// progress 0..1; pico de corrupçêo em progress=0.5
 float rand(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)))*43758.5453); }
 
 vec4 transition(vec2 uv){
-  // força do glitch: sobe e desce (sino) ao longo da transição
+  // força do glitch: sobe e desce (sino) ao longo da transiçêo
   float amt = sin(progress * 3.14159) * 0.08;
 
   // faixas horizontais: ~24 blocos
@@ -69,13 +69,13 @@ vec4 transition(vec2 uv){
 
 **Params:** amplitude `0.08` (força), `24.0` (nº de faixas), `30.0` (velocidade do jitter). Mais faixas = glitch mais "digital".
 
-## 2. RGB Split (aberração cromática)
+## 2. RGB Split (aberraçêo cromática)
 
-**Técnica:** amostra cada canal numa UV ligeiramente deslocada. Recria Optic FX Prism. Pode ser transição (separar e juntar) ou efeito de cena.
+**Técnica:** amostra cada canal numa UV ligeiramente deslocada. Recria Optic FX Prism. Pode ser transiçêo (separar e juntar) ou efeito de cena.
 
 ```glsl
 vec4 transition(vec2 uv){
-  // separação máxima no meio, zero nas pontas
+  // separaçêo máxima no meio, zero nas pontas
   float spread = sin(progress * 3.14159) * 0.02;
   vec2 dir = normalize(uv - 0.5);      // separa radialmente a partir do centro
 
@@ -86,7 +86,7 @@ vec4 transition(vec2 uv){
 }
 ```
 
-**Versão "efeito de cena" (sem `to`):** troque `mix(...)` por `getFromColor(...)` e controle `spread` por um uniform `uIntensity`. Bom para acentos rítmicos na batida (beat-sync via Remotion).
+**Versêo "efeito de cena" (sem `to`):** troque `mix(...)` por `getFromColor(...)` e controle `spread` por um uniform `uIntensity`. Bom para acentos rítmicos na batida (beat-sync via Remotion).
 
 ## 3. Zoom Blur (radial blur)
 
@@ -107,7 +107,7 @@ vec4 transition(vec2 uv){
 }
 ```
 
-**Params:** `strength` (intensidade do borrão), `N` (qualidade vs. custo — 16 é bom equilíbrio). Centro do zoom em `0.5,0.5`; mova para focar outra parte.
+**Params:** `strength` (intensidade do borrêo), `N` (qualidade vs. custo — 16 é bom equilíbrio). Centro do zoom em `0.5,0.5`; mova para focar outra parte.
 
 ## 4. Whip Pan
 
@@ -148,7 +148,7 @@ vec4 transition(vec2 uv){
 }
 ```
 
-Para dissolve mais "filme", troque `rand(uv)` por uma textura de grão/nuvem (Perlin) amostrada — ver ruído em [[07-displacement-distorcao]].
+Para dissolve mais "filme", troque `rand(uv)` por uma textura de grêo/nuvem (Perlin) amostrada — ver ruído em [[07-displacement-distorcao]].
 
 ## 6. Displacement Transition
 
@@ -178,18 +178,18 @@ vec4 transition(vec2 uv){
 
 ## Como encadear cenas
 
-### Opção A — Remotion (recomendado p/ timeline e áudio)
+### Opçêo A — Remotion (recomendado p/ timeline e áudio)
 
 Remotion orquestra timing e áudio; cada cena pode ser um `<Canvas>` Three.js (ou imagem). Use `@remotion/transitions` para sequenciar, ou conduza um shader manualmente via `progress = (frame - inStart) / durFrames`.
 
 ```jsx
 import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from 'remotion';
 
-const T = 20;  // frames de transição
+const T = 20;  // frames de transiçêo
 
 const Show = () => {
   const frame = useCurrentFrame();
-  // cena A: frames 0..120 ; cena B: 100..220 (sobrepõem 20 frames = transição)
+  // cena A: frames 0..120 ; cena B: 100..220 (sobrepõem 20 frames = transiçêo)
   return (
     <AbsoluteFill>
       <Sequence from={0}   durationInFrames={120}><SceneA /></Sequence>
@@ -204,9 +204,9 @@ const Show = () => {
 };
 ```
 
-O segredo é a **sobreposição** (overlap) das `Sequence`: durante esses frames, o shader recebe `from` (último frame de A) e `to` (primeiro de B) e anima `progress`.
+O segredo é a **sobreposiçêo** (overlap) das `Sequence`: durante esses frames, o shader recebe `from` (último frame de A) e `to` (primeiro de B) e anima `progress`.
 
-### Opção B — FFmpeg `xfade` (rápido, transições básicas)
+### Opçêo B — FFmpeg `xfade` (rápido, transições básicas)
 
 Para crossfade/wipe/slide simples sem shader próprio:
 
@@ -216,22 +216,22 @@ ffmpeg -i a.mp4 -i b.mp4 -filter_complex \
 # transitions: fade, wipeleft, slideup, circleopen, dissolve, pixelize, radial...
 ```
 
-`xfade` não cobre glitch/whip customizados — para esses use os shaders acima dentro do pipeline Three.js → frames → FFmpeg.
+`xfade` nêo cobre glitch/whip customizados — para esses use os shaders acima dentro do pipeline Three.js → frames → FFmpeg.
 
 ---
 
 ## Parâmetros e dicas "look cinema"
 
-| Transição | Param-chave | Faixa | Look |
+| Transiçêo | Param-chave | Faixa | Look |
 |---|---|---|---|
 | Glitch | amplitude | 0.05–0.12 | digital/agressivo |
 | RGB split | spread | 0.01–0.03 | sutil = chique; alto = trash retrô |
 | Zoom blur | strength | 0.3–0.6 | impacto, energia |
-| Whip pan | blur | 0.2–0.35 | ritmo rápido, ação |
+| Whip pan | blur | 0.2–0.35 | ritmo rápido, açêo |
 | Dissolve | borda smoothstep | 0.03–0.1 | suave, documental |
 | Displacement | strength + mapa | 0.2–0.5 | artístico, depende do mapa |
 
-- **Duração:** transições "energéticas" (glitch, whip, zoom) curtas — 8 a 15 frames a 30fps. Dissolve/displacement podem durar mais (20–40 frames).
+- **Duraçêo:** transições "energéticas" (glitch, whip, zoom) curtas — 8 a 15 frames a 30fps. Dissolve/displacement podem durar mais (20–40 frames).
 - **Sincronize com a batida:** corte/transicione no beat. Remotion lê BPM via `visualizeAudio`; ou gere timestamps com `librosa` e dispare `progress` neles.
-- **Não abuse de variedade:** escolha 2-3 transições e seja consistente — isso dá identidade. Misturar dez tipos parece amador.
-- **Encadeie com som:** cada transição pede um whoosh/impact (ver biblioteca SFX). O áudio "vende" o corte mais que o visual.
+- **Nêo abuse de variedade:** escolha 2-3 transições e seja consistente — isso dá identidade. Misturar dez tipos parece amador.
+- **Encadeie com som:** cada transiçêo pede um whoosh/impact (ver biblioteca SFX). O áudio "vende" o corte mais que o visual.

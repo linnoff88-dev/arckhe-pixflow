@@ -24,27 +24,27 @@ Tipos suportados:
 
 | `type` | O que faz | Bom para |
 |---|---|---|
-| `push_in` | aproxima (dolly in) — parallax revela profundidade | tensão crescente, revelação |
+| `push_in` | aproxima (dolly in) — parallax revela profundidade | tensêo crescente, revelaçêo |
 | `pull_out` | afasta (dolly out) — revela contexto | abertura, "uau" de escala |
 | `pan` | desliza horizontal | paisagens, varredura |
 | `tilt` | desliza vertical | revelar de baixo p/ cima |
 | `orbit` | leve arco lateral (parallax forte, fake 3D) | dar volume ao sujeito |
 | `ken_burns` | zoom + pan combinados (clássico) | cenas calmas, documental |
-| `float` | drift suave e contínuo (idle) | sonho, contemplação |
-| `handheld` | micro-tremor orgânico | realismo, tensão |
+| `float` | drift suave e contínuo (idle) | sonho, contemplaçêo |
+| `handheld` | micro-tremor orgânico | realismo, tensêo |
 | `static` | sem movimento de câmera (só efeitos) | impacto, pausa |
 
 Parâmetros comuns: `intensity` (0–1, quanto a câmera anda), `easing`
-(`linear`, `easeInOut`, `easeOut`, `spring`), e a direção quando aplicável
+(`linear`, `easeInOut`, `easeOut`, `spring`), e a direçêo quando aplicável
 (`direction: "left" | "right" | "up" | "down" | "in" | "out"`).
 
 ### 1.2 Efeitos (overlays / shaders)
 
 Cada efeito referencia a biblioteca em `docs/efeitos/`. Comuns:
 
-| `effect` | Descrição | Params principais |
+| `effect` | Descriçêo | Params principais |
 |---|---|---|
-| `grain` | grão de filme (GLSL noise) | `intensity`, `size` |
+| `grain` | grêo de filme (GLSL noise) | `intensity`, `size` |
 | `lut` | grade de cor 3D | `name` (arquivo .cube), `mix` |
 | `light_leak` | vazamento de luz (overlay screen) | `name`, `opacity`, `position` |
 | `particles` | poeira / embers / neve / bokeh | `kind`, `count`, `speed`, `depth_aware` |
@@ -62,18 +62,18 @@ realmente entre os planos).
 
 ### 1.3 Transições entre cenas
 
-| `transition` | Descrição |
+| `transition` | Descriçêo |
 |---|---|
 | `cut` | corte seco |
-| `crossfade` / `dissolve` | dissolução |
+| `crossfade` / `dissolve` | dissoluçêo |
 | `dip_to_black` / `dip_to_white` | escurece/clareia entre cenas |
 | `whip_pan` | varredura rápida com motion blur |
-| `light_leak_wipe` | transição via estouro de light leak |
+| `light_leak_wipe` | transiçêo via estouro de light leak |
 | `glitch_cut` | corte com glitch digital |
 | `displacement_wipe` | wipe por shader de deslocamento |
 | `zoom_blur` | zoom com desfoque radial |
 
-Cada transição tem `duration` (em segundos) e, quando faz sentido, `name`
+Cada transiçêo tem `duration` (em segundos) e, quando faz sentido, `name`
 (qual asset/variante) e `easing`.
 
 ---
@@ -88,8 +88,8 @@ CENA 1 — [título curto]
   Look:      [preset, ex.: cinema-dramatico]
   Câmera:    [push_in lento, intensidade média, easeInOut]
   Efeitos:   [grain leve, LUT teal-orange, partículas de poeira]
-  Duração:   [6s]
-  Transição: [crossfade 1s] → CENA 2
+  Duraçêo:   [6s]
+  Transiçêo: [crossfade 1s] → CENA 2
   Áudio:     [trilha ambiente; corte na batida em 5.5s]
 ```
 
@@ -107,8 +107,8 @@ skill lê isto e produz o MP4 sem mais decisões humanas.
 
 ```
 movie spec
-├── meta          (título, autor, versão do schema)
-├── output        (resolução, fps, codec, aspect)
+├── meta          (título, autor, versêo do schema)
+├── output        (resoluçêo, fps, codec, aspect)
 ├── defaults      (look/efeitos herdados por todas as cenas)
 ├── assets        (imagens-base + depth maps + overlays)
 ├── audio         (trilha, sfx, beat sync)
@@ -125,7 +125,7 @@ movie spec
 
 ```yaml
 # ---- movie.spec.yaml ----
-schema: pixflow.movie/v1          # versão do contrato
+schema: pixflow.movie/v1          # versêo do contrato
 
 meta:
   title: "O Último Farol"
@@ -135,7 +135,7 @@ meta:
 output:
   resolution: [1920, 1080]        # [w, h] em px
   fps: 30
-  aspect: "2.39:1"                # letterbox aplicado se != da resolução
+  aspect: "2.39:1"                # letterbox aplicado se != da resoluçêo
   codec: h264                     # h264 | h265 | prores
   format: mp4                     # mp4 | mov
   filename: "ultimo-farol.mp4"
@@ -151,7 +151,7 @@ defaults:
       ratio: 2.39
     - effect: vignette
       amount: 0.3
-  transition_out:                 # transição padrão entre cenas
+  transition_out:                 # transiçêo padrêo entre cenas
     transition: crossfade
     duration: 1.0
     easing: easeInOut
@@ -256,12 +256,12 @@ scenes:
 
 ### 3.3 Regras de herança
 
-- `defaults.effects` são aplicados a **todas** as cenas; os `effects` da cena
-  são **somados** (não substituem). Para desligar um default numa cena, use
+- `defaults.effects` sêo aplicados a **todas** as cenas; os `effects` da cena
+  sêo **somados** (nêo substituem). Para desligar um default numa cena, use
   `effect: <nome>` com `enabled: false`.
-- `defaults.look` e `defaults.transition_out` são **sobrescritos** quando a cena
+- `defaults.look` e `defaults.transition_out` sêo **sobrescritos** quando a cena
   define o seu.
-- Duração total do filme = soma das `duration` das cenas
+- Duraçêo total do filme = soma das `duration` das cenas
   − soma das `transition_out.duration` (transições sobrepõem cenas).
 
 ### 3.4 Campos obrigatórios mínimos
@@ -281,7 +281,7 @@ scenes:
 
 ---
 
-## 4. Exemplo completo — curta de 4 cenas "Cidade que Não Dorme"
+## 4. Exemplo completo — curta de 4 cenas "Cidade que Nêo Dorme"
 
 Look cyberpunk, ~26s, vertical para Reels.
 
@@ -289,7 +289,7 @@ Look cyberpunk, ~26s, vertical para Reels.
 schema: pixflow.movie/v1
 
 meta:
-  title: "Cidade que Não Dorme"
+  title: "Cidade que Nêo Dorme"
   author: "nmaldaner"
   description: "noir cyberpunk vertical, 4 cenas"
 
@@ -367,13 +367,13 @@ scenes:
 
 ## 5. Notas para a futura skill executável
 
-- **Ordem de aplicação dos efeitos** = ordem na lista, de baixo (mais perto da
-  imagem) para cima. Convenção sugerida: cor (LUT) → óptica (DOF, aberração,
+- **Ordem de aplicaçêo dos efeitos** = ordem na lista, de baixo (mais perto da
+  imagem) para cima. Convençêo sugerida: cor (LUT) → óptica (DOF, aberraçêo,
   halation/bloom) → overlays (light leak, partículas) → textura (grain) →
   enquadramento (letterbox, vignette, scanlines/CRT).
-- **Validação:** a skill deve checar que cada `image` referenciada existe em
+- **Validaçêo:** a skill deve checar que cada `image` referenciada existe em
   `assets.images` e que o `depth` aponta para um arquivo gerado. Sem depth →
-  cair para `ken_burns` 2D (degradação graciosa).
+  cair para `ken_burns` 2D (degradaçêo graciosa).
 - **Determinismo:** seeds de partículas/grain devem vir do `id` da cena para
   render reproduzível.
 - **Beat sync:** se `audio.beat_sync.enabled`, ajustar `transition_out.at` /

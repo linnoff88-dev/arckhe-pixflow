@@ -1,15 +1,15 @@
-// Movimentos de câmera cinematográficos — v2 ("F1: amplitude + vocabulário + respiração").
-// Cada função recebe p (progresso 0..1, já com easing) e a intensidade,
+// Movimentos de câmera cinematográficos — v2 ("F1: amplitude + vocabulário + respiraçêo").
+// Cada funçêo recebe p (progresso 0..1, já com easing) e a intensidade,
 // e devolve { offset:[x,y], zoom, rotate, blur, parallaxBoost } para o shader.
 //
-// v2 muda a física: offset agora é TRANSLAÇÃO REAL da moldura (o shader move o
-// enquadramento, não só o parallax). Por isso cada movimento garante "headroom"
-// de zoom para a translação não amostrar fora da imagem (fit()).
+// v2 muda a física: offset agora é TRANSLAÇêO REAL da moldura (o shader move o
+// enquadramento, nêo só o parallax). Por isso cada movimento garante "headroom"
+// de zoom para a translaçêo nêo amostrar fora da imagem (fit()).
 //
 // Novos (port do fpfilmv1/curso/trilha4): tilt, tracking, truck, pedestal,
 // crane, aerial, dolly_zoom (vertigo), whip_pan, crash_zoom.
 // amplitude: sutil | normal | dramatico (multiplica a intensidade).
-// breath: respiração de câmera sempre presente (0 desliga) — mata o "slideshow".
+// breath: respiraçêo de câmera sempre presente (0 desliga) — mata o "slideshow".
 
 function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
@@ -23,7 +23,7 @@ const EASINGS = {
 
 const AMPLITUDES = { sutil: 0.65, normal: 1.0, dramatico: 1.5 };
 
-// zoom mínimo p/ uma translação máxima t caber no quadro (com margem p/ parallax+rotação)
+// zoom mínimo p/ uma translaçêo máxima t caber no quadro (com margem p/ parallax+rotaçêo)
 function fit(t) { return 1 / Math.max(1 - 2 * (Math.abs(t) + 0.045), 0.4); }
 
 const D2R = Math.PI / 180;
@@ -49,7 +49,7 @@ const MOVES = {
     return { offset: [clamp(ax - 0.5, -lim, lim), clamp(ay - 0.5, -lim, lim)], zoom: z };
   },
 
-  // ---- recalibrados (amplitude de cinema, não de slideshow) ----
+  // ---- recalibrados (amplitude de cinema, nêo de slideshow) ----
   push_in: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.30 * k * p }),
   pull_out: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.30 * k * (1 - p) }),
   crash_zoom: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.45 * k * p * p, blur: 0.010 * k * p }),
@@ -156,7 +156,7 @@ const DIRS = {
   upleft: [-1, -1], upright: [1, -1], downleft: [-1, 1], downright: [1, 1],
 };
 
-// respiração de câmera: drift orgânico sempre presente (a vida que separa filme de slideshow)
+// respiraçêo de câmera: drift orgânico sempre presente (a vida que separa filme de slideshow)
 function breathe(out, progress, b) {
   if (b <= 0) return out;
   const t = progress * Math.PI * 2;

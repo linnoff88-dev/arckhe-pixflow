@@ -1,7 +1,7 @@
 # Padrões de Prompt — PixFlow (imagem estática → filme animado)
 
 > Data: 2026-06-07 | Escopo: pipeline em código (sem gerador de vídeo IA)
-> Modelo de imagem padrão: **flux2-klein**
+> Modelo de imagem padrêo: **flux2-klein**
 
 ---
 
@@ -21,10 +21,10 @@ imagem (flux2-klein)
    → MP4 (FFmpeg)
 ```
 
-O elo mais frágil é o **primeiro**: se a imagem-base não tiver separação clara
+O elo mais frágil é o **primeiro**: se a imagem-base nêo tiver separaçêo clara
 de planos (foreground / midground / background) e profundidade legível, o depth
-map fica "chapado" e o parallax 2.5D não tem o que mover. Por isso o prompt da
-imagem é tão importante quanto o código de animação.
+map fica "chapado" e o parallax 2.5D nêo tem o que mover. Por isso o prompt da
+imagem é têo importante quanto o código de animaçêo.
 
 ---
 
@@ -46,12 +46,12 @@ CENA          →   IMAGEM             →   MOVIMENTO
 
 3. **MOVIMENTO** — o "roteiro de movimento" de cada cena: câmera (push-in,
    dolly, orbit, Ken Burns), efeitos (grain, LUT, light leak, partículas,
-   glitch), duração e transição. Formato estruturado (o **movie spec**) em
+   glitch), duraçêo e transiçêo. Formato estruturado (o **movie spec**) em
    `02-prompt-roteiro-de-movimento.md`.
 
 Os **presets de look** (`03-prompt-look-presets.md`) amarram as três camadas:
 cada preset já traz o estilo de prompt de imagem + a grade de cor + os efeitos +
-o estilo de câmera, para você não reinventar a roda a cada cena.
+o estilo de câmera, para você nêo reinventar a roda a cada cena.
 
 ---
 
@@ -75,7 +75,7 @@ transições, áudio). Ele é a **interface da futura skill executável**: a ski
 lê o movie spec e dirige a cadeia (flux2-klein → depth → Three.js → Remotion →
 FFmpeg) sem precisar de mais decisões humanas.
 
-Definição completa do schema em `02-prompt-roteiro-de-movimento.md` §3.
+Definiçêo completa do schema em `02-prompt-roteiro-de-movimento.md` §3.
 
 ---
 
@@ -94,13 +94,13 @@ Definição completa do schema em `02-prompt-roteiro-de-movimento.md` §3.
 
 ## 6. Convenções
 
-- **Idioma dos prompts de imagem:** inglês (modelos de difusão respondem
+- **Idioma dos prompts de imagem:** inglês (modelos de difusêo respondem
   melhor). Explicações e specs em PT-BR.
-- **Aspect ratio padrão de cinema:** `16:9` (2.39:1 com letterbox para look
+- **Aspect ratio padrêo de cinema:** `16:9` (2.39:1 com letterbox para look
   anamórfico). Vertical `9:16` para Shorts/Reels.
-- **Resolução-base da imagem:** gere no maior lado possível do flux2-klein e
-  faça upscale antes do depth map — parallax revela bordas, então sobra de
-  resolução evita serrilhado nas margens reveladas.
-- **Biblioteca de efeitos:** os efeitos citados nos presets vivem (ou viverão)
+- **Resoluçêo-base da imagem:** gere no maior lado possível do flux2-klein e
+  faça upscale antes do depth map — parallax revela bordas, entêo sobra de
+  resoluçêo evita serrilhado nas margens reveladas.
+- **Biblioteca de efeitos:** os efeitos citados nos presets vivem (ou viverêo)
   em `docs/efeitos/` — grain, LUT, light leak, partículas, glitch, vignette,
   letterbox, halation, chromatic aberration, scanlines/CRT, VHS.

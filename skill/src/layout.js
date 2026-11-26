@@ -1,4 +1,4 @@
-// Resolve a timeline do movie spec em frames: posição de cada cena e overlaps de transição.
+// Resolve a timeline do movie spec em frames: posiçêo de cada cena e overlaps de transiçêo.
 import { resolveLook, mergeEffects } from './looks.js';
 
 export function parseResolution(res) {
@@ -27,7 +27,7 @@ export function computeLayout(spec, fpsOverride) {
     const lookName = sc.look || defaults.look;
     const effects = mergeEffects(resolveLook(lookName), { ...(defaults.effects || {}), ...(sc.effects || {}) });
 
-    // transição que ENTRA nesta cena = transition_out da cena anterior
+    // transiçêo que ENTRA nesta cena = transition_out da cena anterior
     const prev = list[i - 1];
     const tName = prev?.transition_out?.type || (i > 0 ? (defaults.transition_out?.type) : null);
     const tDur = prev?.transition_out?.duration ?? defaults.transition_out?.duration ?? 0.5;

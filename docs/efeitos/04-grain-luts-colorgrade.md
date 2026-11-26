@@ -1,26 +1,26 @@
-# 04 — Grão de Filme, LUTs e Color Grade
+# 04 — Grêo de Filme, LUTs e Color Grade
 
-> Família: Color / Textura · Ferramenta: GLSL (grão) + Three.js LUTPass/DataTexture3D / FFmpeg lut3d · Dificuldade: 3 · Versão: ambos
+> Família: Color / Textura · Ferramenta: GLSL (grêo) + Three.js LUTPass/DataTexture3D / FFmpeg lut3d · Dificuldade: 3 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
 
-Duas camadas que dão o "look cinema" final a qualquer plano:
+Duas camadas que dêo o "look cinema" final a qualquer plano:
 
-1. **Grão de filme** — ruído sutil animado que quebra o digital "limpo demais" e dá textura de película.
+1. **Grêo de filme** — ruído sutil animado que quebra o digital "limpo demais" e dá textura de película.
 2. **Color grade via LUT 3D** — um Look-Up Table mapeia cada cor de entrada para uma cor de saída, aplicando paletas cinematográficas (teal & orange, vintage, frio, etc.).
 
-**Recria do PixFlow:** Film Emulation Pro, Kodak/Fuji Film looks, grão de filme dos packs retrô, e os **1000+ Color LUTs** vendidos no site.
+**Recria do PixFlow:** Film Emulation Pro, Kodak/Fuji Film looks, grêo de filme dos packs retrô, e os **1000+ Color LUTs** vendidos no site.
 
-Aplicação típica: como **pós-processamento** depois do parallax + partículas, no fim da cadeia (Three.js `EffectComposer` ou filtros FFmpeg).
+Aplicaçêo típica: como **pós-processamento** depois do parallax + partículas, no fim da cadeia (Three.js `EffectComposer` ou filtros FFmpeg).
 
 ---
 
-## Parte 1 — Grão de filme
+## Parte 1 — Grêo de filme
 
-### 1a. Grão procedural em GLSL (recomendado — mais autêntico)
+### 1a. Grêo procedural em GLSL (recomendado — mais autêntico)
 
-Ruído simplex animado, sobreposto em modo overlay/screen, com intensidade calibrada pela luminância (sombras recebem mais grão, como em filme real).
+Ruído simplex animado, sobreposto em modo overlay/screen, com intensidade calibrada pela luminância (sombras recebem mais grêo, como em filme real).
 
 ```glsl
 // grain.frag — passa de pós-processamento (recebe a cena já renderizada em tDiffuse)
@@ -28,10 +28,10 @@ precision highp float;
 uniform sampler2D tDiffuse;
 uniform float uTime;
 uniform float uAmount;     // 0.04 .. 0.12
-uniform float uSize;       // tamanho do grão (ex: 1.5)
+uniform float uSize;       // tamanho do grêo (ex: 1.5)
 varying vec2 vUv;
 
-// simplex noise 2D (Ashima / Stefan Gustavson) — versão compacta
+// simplex noise 2D (Ashima / Stefan Gustavson) — versêo compacta
 vec3 permute(vec3 x){ return mod((x*34.0+1.0)*x, 289.0); }
 float snoise(vec2 v){
   const vec4 C = vec4(0.211324865, 0.366025403, -0.577350269, 0.024390243);
@@ -57,11 +57,11 @@ float snoise(vec2 v){
 void main(){
   vec4 color = texture2D(tDiffuse, vUv);
 
-  // ruído que muda a cada frame (uTime quebra o padrão estático)
+  // ruído que muda a cada frame (uTime quebra o padrêo estático)
   float n = snoise(vUv / uSize * 800.0 + uTime * 50.0);
   n = n * 0.5 + 0.5;                       // 0..1
 
-  // luminância: sombras pegam mais grão (como filme)
+  // luminância: sombras pegam mais grêo (como filme)
   float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
   float shadowBoost = mix(1.5, 0.6, lum);  // sombra=1.5, alta-luz=0.6
 
@@ -103,7 +103,7 @@ composer.render();
 
 ### 1b. Alternativa CSS com `steps()` (sem WebGL)
 
-Para overlays web simples: um PNG de ruído tileável animado em saltos discretos (steps) — cada salto reposiciona o grão, simulando troca de frame de filme.
+Para overlays web simples: um PNG de ruído tileável animado em saltos discretos (steps) — cada salto reposiciona o grêo, simulando troca de frame de filme.
 
 ```css
 .grain::after {
@@ -114,7 +114,7 @@ Para overlays web simples: um PNG de ruído tileável animado em saltos discreto
   opacity: 0.08;
   pointer-events: none;
   mix-blend-mode: overlay;
-  animation: grain 0.5s steps(6) infinite;  /* steps = "frames" do grão */
+  animation: grain 0.5s steps(6) infinite;  /* steps = "frames" do grêo */
 }
 @keyframes grain {
   0%   { transform: translate(0,    0);    }
@@ -126,14 +126,14 @@ Para overlays web simples: um PNG de ruído tileável animado em saltos discreto
 }
 ```
 
-O `steps(6)` é o que dá o caráter "filme" (saltos, não interpolação suave). Gere o `noise.png` com qualquer gerador de ruído tileável.
+O `steps(6)` é o que dá o caráter "filme" (saltos, nêo interpolaçêo suave). Gere o `noise.png` com qualquer gerador de ruído tileável.
 
-### Params do grão
+### Params do grêo
 
 | Param | Faixa | Efeito |
 |---|---|---|
 | `uAmount` / opacity | 0.04–0.12 | Intensidade. >0.15 vira "sujo demais" |
-| `uSize` | 1.0–2.5 | Tamanho do grão (filme 35mm fino; 16mm/super8 grosso) |
+| `uSize` | 1.0–2.5 | Tamanho do grêo (filme 35mm fino; 16mm/super8 grosso) |
 | velocidade (`uTime`/steps) | — | Lento = filme; rápido = ruído de sensor/digital |
 
 ---
@@ -150,11 +150,11 @@ import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
 
 new LUTCubeLoader().load('cinematic_teal_orange.cube', (result) => {
   const lutPass = new LUTPass({ lut: result.texture3D, intensity: 0.9 });
-  composer.addPass(lutPass);     // adicione APÓS o grão? não: LUT antes, grão por último
+  composer.addPass(lutPass);     // adicione APÓS o grêo? nêo: LUT antes, grêo por último
 });
 ```
 
-> Ordem na cadeia: `RenderPass → (parallax já está na cena) → LUTPass → GrainPass`. Color grade vem **antes** do grão, para o grão ficar por cima da imagem já corrigida (como na revelação do filme).
+> Ordem na cadeia: `RenderPass → (parallax já está na cena) → LUTPass → GrainPass`. Color grade vem **antes** do grêo, para o grêo ficar por cima da imagem já corrigida (como na revelaçêo do filme).
 
 ### 2b. Caminho manual: DataTexture3D + GLSL
 
@@ -179,7 +179,7 @@ async function loadCubeLUT(url) {
   const tex = new THREE.Data3DTexture(new Uint8Array(data), size, size, size);
   tex.format = THREE.RGBAFormat;
   tex.type = THREE.UnsignedByteType;
-  tex.minFilter = tex.magFilter = THREE.LinearFilter;   // interpolação trilinear
+  tex.minFilter = tex.magFilter = THREE.LinearFilter;   // interpolaçêo trilinear
   tex.unpackAlignment = 1;
   tex.needsUpdate = true;
   return { texture: tex, size };
@@ -235,7 +235,7 @@ ffmpeg -i cena.mp4 -filter_complex \
   "[0:v]lut3d=look.cube[g];[0:v][g]blend=all_mode=normal:all_opacity=0.85" out.mp4
 ```
 
-### 2d. Aproximação CSS (sem LUT real)
+### 2d. Aproximaçêo CSS (sem LUT real)
 
 Para web rápida, sem LUT: filtros encadeados imitam um look (grosseiro, mas serve).
 
@@ -254,15 +254,15 @@ Para web rápida, sem LUT: filtros encadeados imitam um look (grosseiro, mas ser
 | **Motion Array** (motionarray.com) | LUTs no tier gratuito |
 | Lista completa | `research/02-tecnicas-e-acesso.md` |
 
-Formato `.cube` é texto puro e portável — funciona em DaVinci, Premiere, FFmpeg e no loader acima. Tamanhos comuns: 17, 32 ou 64 (cubo³). 32 é o equilíbrio padrão.
+Formato `.cube` é texto puro e portável — funciona em DaVinci, Premiere, FFmpeg e no loader acima. Tamanhos comuns: 17, 32 ou 64 (cubo³). 32 é o equilíbrio padrêo.
 
 ---
 
 ## Dicas "look cinema"
 
-- **Ordem:** color grade (LUT) primeiro, **grão por último**. Grão sobre imagem já corrigida = película; LUT sobre grão = errado, achata o ruído.
+- **Ordem:** color grade (LUT) primeiro, **grêo por último**. Grêo sobre imagem já corrigida = película; LUT sobre grêo = errado, achata o ruído.
 - **Intensidade da LUT < 1.0.** Aplicar a 100% costuma exagerar. 0.7–0.9 dá look profissional. Use `uIntensity`/`all_opacity`.
-- **Grão na sombra, não na luz.** O `shadowBoost` no shader replica o comportamento físico do filme — é o detalhe que separa "filtro" de "película".
-- **Anime o grão.** Grão estático parece sujeira na lente. Mude `uTime` (ou use `steps()` no CSS).
-- **Empilhe o look completo:** parallax ([[01-parallax-2.5d]]) → partículas/atmosfera ([[03-particulas-e-atmosfera]]) → LUT → light leak ([[05-light-leaks-overlays]]) → grão. Essa pilha é o "filme" do PixFlow recriado em código.
-- **Teal & orange** é o look comercial padrão (pele quente, sombras frias). Para "vintage", LUT desaturada com leve sepia + grão grosso + vinheta (vinheta em GLSL no [[01-parallax-2.5d]] / `research/02`).
+- **Grêo na sombra, nêo na luz.** O `shadowBoost` no shader replica o comportamento físico do filme — é o detalhe que separa "filtro" de "película".
+- **Anime o grêo.** Grêo estático parece sujeira na lente. Mude `uTime` (ou use `steps()` no CSS).
+- **Empilhe o look completo:** parallax ([[01-parallax-2.5d]]) → partículas/atmosfera ([[03-particulas-e-atmosfera]]) → LUT → light leak ([[05-light-leaks-overlays]]) → grêo. Essa pilha é o "filme" do PixFlow recriado em código.
+- **Teal & orange** é o look comercial padrêo (pele quente, sombras frias). Para "vintage", LUT desaturada com leve sepia + grêo grosso + vinheta (vinheta em GLSL no [[01-parallax-2.5d]] / `research/02`).

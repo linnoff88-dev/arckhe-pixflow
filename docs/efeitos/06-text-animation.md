@@ -1,6 +1,6 @@
-# 06 — Animação de Texto Cinematográfica
+# 06 — Animaçêo de Texto Cinematográfica
 
-> Família: Texto · Ferramenta: GSAP (web) / Three.js TextGeometry (3D) · Dificuldade: 2-4 · Versão: ambos
+> Família: Texto · Ferramenta: GSAP (web) / Three.js TextGeometry (3D) · Dificuldade: 2-4 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
@@ -15,7 +15,7 @@ Duas trilhas: **web/2D** com GSAP (a mais usada) e **3D** com Three.js `TextGeom
 
 ## 1. GSAP SplitText — stagger por caractere
 
-O padrão da indústria web. `SplitText` quebra o texto em `<span>` por linha/palavra/caractere; aí você anima cada um com `stagger`.
+O padrêo da indústria web. `SplitText` quebra o texto em `<span>` por linha/palavra/caractere; aí você anima cada um com `stagger`.
 
 ```html
 <h1 class="title">Cinema em Código</h1>
@@ -144,7 +144,7 @@ Recria Glitch Titles / PX-Glitch no texto. Dois pseudo-elementos duplicam o text
 <h1 class="glitch" data-text="GLITCH">GLITCH</h1>
 ```
 
-Para a versão shader (mais forte), aplique o glitch de [[02-transicoes]] num plano com o texto rasterizado como textura.
+Para a versêo shader (mais forte), aplique o glitch de [[02-transicoes]] num plano com o texto rasterizado como textura.
 
 ---
 
@@ -159,7 +159,7 @@ import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 new FontLoader().load('helvetiker_bold.typeface.json', (font) => {
   const geo = new TextGeometry('CINEMA', {
-    font, size: 1, depth: 0.3,          // depth = extrusão (era "height" em versões antigas)
+    font, size: 1, depth: 0.3,          // depth = extrusêo (era "height" em versões antigas)
     bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4,
     curveSegments: 12,
   });
@@ -174,7 +174,7 @@ new FontLoader().load('helvetiker_bold.typeface.json', (font) => {
 });
 ```
 
-Reveal por **câmera dolly** + entrada por letra (anime a posição Z de cada mesh de letra com stagger):
+Reveal por **câmera dolly** + entrada por letra (anime a posiçêo Z de cada mesh de letra com stagger):
 
 ```javascript
 // no loop: a câmera aproxima suavemente
@@ -199,9 +199,9 @@ Para extrudar **por letra** com stagger, gere uma `TextGeometry` por caractere, 
 ## Dicas "look cinema"
 
 - **Easing `out` / `expo`** sempre na entrada — chega rápido e assenta devagar. Linear mata o texto.
-- **Stagger pequeno + blur** = a entrada "premium" mais usada em abertura de filme. Não exagere o `yPercent`.
+- **Stagger pequeno + blur** = a entrada "premium" mais usada em abertura de filme. Nêo exagere o `yPercent`.
 - **Hierarquia:** título grande entra primeiro, subtítulo com atraso e mais sutil. Nunca tudo ao mesmo tempo.
 - **Saída também importa.** Anime a saída (fade + blur + subida) — texto que some por corte seco parece amador.
-- **Sincronize com áudio** (kinetic): cada palavra/letra no beat. É o que diferencia motion design real de "animação genérica".
-- **3D com parcimônia.** Texto 3D extrudado tem impacto, mas combine com luz boa (rim light, metalness) ou parece tipografia de PowerPoint. Tempere com grão/LUT ([[04-grain-luts-colorgrade]]).
-- **Fonte importa mais que a animação.** Use pesos bold/black, tracking ajustado. Tipografia fraca não se salva com movimento.
+- **Sincronize com áudio** (kinetic): cada palavra/letra no beat. É o que diferencia motion design real de "animaçêo genérica".
+- **3D com parcimônia.** Texto 3D extrudado tem impacto, mas combine com luz boa (rim light, metalness) ou parece tipografia de PowerPoint. Tempere com grêo/LUT ([[04-grain-luts-colorgrade]]).
+- **Fonte importa mais que a animaçêo.** Use pesos bold/black, tracking ajustado. Tipografia fraca nêo se salva com movimento.

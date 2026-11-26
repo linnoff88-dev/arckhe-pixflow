@@ -1,4 +1,4 @@
-# Movie spec de demonstração — pixflow.movie/v1
+# Movie spec de demonstraçêo — pixflow.movie/v1
 # Filme curto de 2 cenas a partir de imagens estáticas (parallax 2.5D + efeitos).
 schema: pixflow.movie/v1
 

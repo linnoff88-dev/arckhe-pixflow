@@ -1,13 +1,13 @@
 # 01 — Parallax 2.5D a partir de Foto
 
-> Família: Profundidade · Ferramenta: Depth-Anything-V2 + Three.js/GLSL · Dificuldade: 4 · Versão: v1 (base para ambos)
+> Família: Profundidade · Ferramenta: Depth-Anything-V2 + Three.js/GLSL · Dificuldade: 4 · Versêo: v1 (base para ambos)
 > Volta para o [[00-INDEX]]
 
 ## O que é o efeito
 
-Transforma uma foto plana em uma cena com **profundidade simulada**: ao mover a câmera virtual, os planos mais próximos deslocam mais que os distantes (paralaxe), criando sensação 3D real a partir de um único pixel array.
+Transforma uma foto plana em uma cena com **profundidade simulada**: ao mover a câmera virtual, os planos mais próximos deslocam mais que os distantes (paralaxe), criando sensaçêo 3D real a partir de um único pixel array.
 
-**Recria do PixFlow:** o efeito "dar vida à imagem" dos templates **AI VibeFX** (Arc Right, Bullet Time, Earth Out, Eyes In) e o **3D Ken Burns** — só que em código aberto, sem IA geradora de vídeo. É o coração do projeto.
+**Recria do PixFlow:** o efeito "dar vida à imagem" dos templates **AI VibeFX** (Arc Right, Bullet Time, Earth Out, Eyes In) e o **3D Ken Burns** — só que em código aberto, sem IA geradora de vídeo. É o coraçêo do projeto.
 
 ## A técnica (pipeline)
 
@@ -32,7 +32,7 @@ A ideia central, no fragment shader: **deslocar a coordenada UV de amostragem da
 
 ## Passo 1 — Gerar o depth map com Depth-Anything-V2
 
-Instalação e inferência (Python):
+Instalaçêo e inferência (Python):
 
 ```bash
 # Ambiente
@@ -101,7 +101,7 @@ uniform sampler2D uImage;     // foto original
 uniform sampler2D uDepth;     // depth map (grayscale, R = profundidade)
 uniform vec2  uOffset;        // deslocamento da câmera virtual (x,y) ~ [-1,1]
 uniform float uParallax;      // intensidade global do parallax (ex: 0.06)
-uniform float uFocus;         // plano "parado" (0..1); depth==uFocus não se move
+uniform float uFocus;         // plano "parado" (0..1); depth==uFocus nêo se move
 uniform float uZoom;          // 1.0 = sem zoom; >1 = push-in
 
 varying vec2 vUv;
@@ -110,14 +110,14 @@ void main() {
   // recentraliza UV para aplicar zoom a partir do centro
   vec2 uv = (vUv - 0.5) / uZoom + 0.5;
 
-  // amostra o depth nessa posição
+  // amostra o depth nessa posiçêo
   float depth = texture2D(uDepth, uv).r;
 
   // o quanto este pixel se desloca: relativo ao plano de foco.
-  // pixels mais perto (depth > uFocus) vão para um lado; mais longe, para o outro.
+  // pixels mais perto (depth > uFocus) vêo para um lado; mais longe, para o outro.
   float shift = (depth - uFocus) * uParallax;
 
-  // desloca a UV de amostragem da IMAGEM na direção do movimento da câmera
+  // desloca a UV de amostragem da IMAGEM na direçêo do movimento da câmera
   vec2 displaced = uv + uOffset * shift;
 
   gl_FragColor = texture2D(uImage, displaced);
@@ -126,8 +126,8 @@ void main() {
 
 Pontos importantes:
 
-- `uFocus` define qual plano fica "preso" na tela (o sujeito, geralmente ~0.5..0.7). Tudo na frente e atrás se move em sentidos opostos — é isso que cria a sensação de profundidade.
-- `uParallax` controla a força. Acima de ~0.12 começam a aparecer rasgos nas bordas de oclusão (áreas que a câmera deveria "revelar" mas não existem na foto). Para esconder, mantenha o movimento sutil ou use inpainting/SAM2.
+- `uFocus` define qual plano fica "preso" na tela (o sujeito, geralmente ~0.5..0.7). Tudo na frente e atrás se move em sentidos opostos — é isso que cria a sensaçêo de profundidade.
+- `uParallax` controla a força. Acima de ~0.12 começam a aparecer rasgos nas bordas de oclusêo (áreas que a câmera deveria "revelar" mas nêo existem na foto). Para esconder, mantenha o movimento sutil ou use inpainting/SAM2.
 - Amostrar o `uDepth` **na UV já com zoom** mantém depth e imagem alinhados.
 
 ---
@@ -156,7 +156,7 @@ const loader = new THREE.TextureLoader();
 const uImage = loader.load('foto.jpg');
 const uDepth = loader.load('depth.png');
 uImage.colorSpace = THREE.SRGBColorSpace;        // foto em sRGB
-uDepth.colorSpace = THREE.NoColorSpace;          // depth é linear, não tratar como cor
+uDepth.colorSpace = THREE.NoColorSpace;          // depth é linear, nêo tratar como cor
 
 const material = new THREE.ShaderMaterial({
   uniforms: {
@@ -179,7 +179,7 @@ mesh.scale.set(aspect > 1 ? 1 : aspect, aspect > 1 ? 1 / aspect : 1, 1);
 mesh.scale.set(1, 1, 1); // se a foto já é 16:9, mantenha 1x1
 scene.add(mesh);
 
-// Loop de animação
+// Loop de animaçêo
 const DURATION = 6;     // segundos
 const start = performance.now();
 
@@ -203,7 +203,7 @@ frame();
 
 ---
 
-## Passo 4 — Camera moves (a função `applyCameraMove`)
+## Passo 4 — Camera moves (a funçêo `applyCameraMove`)
 
 Cada "movimento de câmera" é só uma forma de animar `uOffset` e `uZoom` ao longo de `p` (0..1). Easing suave (smoothstep) é o que dá look cinema — nada de rampas lineares.
 
@@ -215,8 +215,8 @@ function applyCameraMove(kind, p, u) {
   const e = smooth(p);
   switch (kind) {
 
-    // PUSH-IN: aproximação lenta. Zoom sobe; offset mínimo.
-    // Sensação: "entrando" na cena. O clássico de abertura.
+    // PUSH-IN: aproximaçêo lenta. Zoom sobe; offset mínimo.
+    // Sensaçêo: "entrando" na cena. O clássico de abertura.
     case 'push-in':
       u.uZoom.value   = 1.0 + 0.12 * e;        // 1.0 → 1.12
       u.uOffset.value.set(0, 0.02 * e);
@@ -229,7 +229,7 @@ function applyCameraMove(kind, p, u) {
       break;
 
     // ORBIT SUTIL: a câmera descreve um pequeno arco; offset segue um círculo.
-    // Mantém zoom fixo. Dá a ilusão de "rodar" levemente em torno do sujeito.
+    // Mantém zoom fixo. Dá a ilusêo de "rodar" levemente em torno do sujeito.
     case 'orbit': {
       const a = p * Math.PI * 2;               // volta completa suave
       u.uZoom.value = 1.04;
@@ -252,7 +252,7 @@ function applyCameraMove(kind, p, u) {
 | Movimento | uZoom | uOffset | Quando usar |
 |---|---|---|---|
 | **Push-in** | 1.0 → ~1.12 | ~0 | Abertura, foco no sujeito, dramatismo crescente |
-| **Dolly** | 1.0 → ~1.08 | deriva lateral | Revelar profundidade, sensação de travelling |
+| **Dolly** | 1.0 → ~1.08 | deriva lateral | Revelar profundidade, sensaçêo de travelling |
 | **Orbit sutil** | fixo ~1.04 | círculo pequeno | Retratos, produtos — "vida" sem sair do lugar |
 | **Ken Burns 3D** | 1.0 → ~1.15 | diagonal | Fotos de paisagem/documental com profundidade |
 
@@ -262,7 +262,7 @@ function applyCameraMove(kind, p, u) {
 
 | Uniform / param | Faixa típica | Efeito |
 |---|---|---|
-| `uParallax` | 0.03 – 0.12 | Força do 3D. Alto = mais imersivo, mais risco de rasgos de oclusão |
+| `uParallax` | 0.03 – 0.12 | Força do 3D. Alto = mais imersivo, mais risco de rasgos de oclusêo |
 | `uFocus` | 0.4 – 0.7 | Plano que fica "parado". Aponte para o sujeito principal |
 | `uZoom` (delta) | 0.08 – 0.18 | Quanto de push-in ao longo da cena |
 | `DURATION` | 5 – 10 s | Mais lento = mais cinematográfico |
@@ -275,8 +275,8 @@ function applyCameraMove(kind, p, u) {
 - **Movimento sutil ganha sempre.** Parallax exagerado parece videogame. Cinema é deriva lenta e quase imperceptível.
 - **Easing ease-in-out obrigatório.** Nunca linear. `smoothstep` no começo e no fim de cada move.
 - **Combine push-in + orbit minúsculo** ao mesmo tempo para movimento orgânico (a câmera "respira").
-- **Limpe a silhueta do sujeito** (SAM2, abaixo) — é onde os rasgos de oclusão mais aparecem e mais quebram a ilusão.
-- **Depois empilhe o look:** grão + LUT ([[04-grain-luts-colorgrade]]), partículas de poeira ([[03-particulas-e-atmosfera]]) e um light leak suave ([[05-light-leaks-overlays]]) transformam o parallax cru num plano de filme.
+- **Limpe a silhueta do sujeito** (SAM2, abaixo) — é onde os rasgos de oclusêo mais aparecem e mais quebram a ilusêo.
+- **Depois empilhe o look:** grêo + LUT ([[04-grain-luts-colorgrade]]), partículas de poeira ([[03-particulas-e-atmosfera]]) e um light leak suave ([[05-light-leaks-overlays]]) transformam o parallax cru num plano de filme.
 - **Profundidade de campo falsa:** amostre o depth e aplique blur leve onde `abs(depth - uFocus)` é grande (ver técnica de blur em [[02-transicoes]]).
 
 ---

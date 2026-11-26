@@ -2,7 +2,7 @@
 
 > Camada: **IMAGEM** | Modelo: **flux2-klein** | Saída: imagem-base do plano
 
-O objetivo aqui **não é** uma imagem bonita qualquer. É uma imagem cuja
+O objetivo aqui **nêo é** uma imagem bonita qualquer. É uma imagem cuja
 **profundidade seja legível para o Depth-Anything-V2** e cujos planos sejam
 **separáveis**, para que o shader de parallax 2.5D tenha o que deslocar. Uma foto
 linda e chapada (tudo no mesmo plano focal, fundo colado no sujeito) gera um
@@ -10,7 +10,7 @@ depth map quase uniforme e o parallax fica morto.
 
 ---
 
-## 1. Por que a separação de planos importa
+## 1. Por que a separaçêo de planos importa
 
 O pipeline (ver `docs/research/03-cadeia-recomendada.md`) faz:
 
@@ -21,11 +21,11 @@ imagem → Depth-Anything-V2 → depth map (cinza 16-bit) → UV offset por dept
 - Pixels **claros** no depth map = perto (foreground). Movem mais.
 - Pixels **escuros** = longe (background). Movem menos.
 - Se a imagem tem **três faixas de distância distintas**, o parallax cria a
-  ilusão de 3D. Se tem uma só, não há paralaxe.
+  ilusêo de 3D. Se tem uma só, nêo há paralaxe.
 
 Logo, todo prompt deve **explicitar três planos**: foreground, midground,
 background — e dar pistas de profundidade que o estimador adora (névoa
-atmosférica, depth of field, sobreposição de objetos, perspectiva forte).
+atmosférica, depth of field, sobreposiçêo de objetos, perspectiva forte).
 
 ---
 
@@ -54,18 +54,18 @@ Monte o prompt em inglês, nesta ordem. Cada bloco é um "slot" que você preenc
 | FOREGROUND | algo **bem perto** da câmera (cria parallax forte) | `tall grass in the foreground`, `out-of-focus leaves`, `a railing close to camera` |
 | MIDGROUND | onde fica o sujeito normalmente | `the subject standing on a wet street` |
 | BACKGROUND | plano distante, com profundidade | `distant mountains fading into haze`, `a city skyline far away` |
-| LIGHTING | direção e qualidade da luz | `golden hour backlight`, `volumetric god rays`, `single hard key light` |
+| LIGHTING | direçêo e qualidade da luz | `golden hour backlight`, `volumetric god rays`, `single hard key light` |
 | LENS / FOCUS | lente e profundidade de campo | `shot on 85mm`, `shallow depth of field`, `f/1.4 bokeh`, `wide 24mm` |
 | ATMOSPHERE / DEPTH CUES | **o que mais ajuda o depth map** | `atmospheric fog between layers`, `dust particles in the air`, `layered depth`, `aerial perspective` |
 | COLOR PALETTE | paleta / grade | `teal and orange grade`, `desaturated cool tones`, `warm amber` |
 | STYLE / MOOD | referência de estilo | `cinematic`, `film still`, `anamorphic`, `moody` |
-| TECHNICAL | proporção e qualidade | `--ar 16:9`, `cinematic composition`, `high detail` |
+| TECHNICAL | proporçêo e qualidade | `--ar 16:9`, `cinematic composition`, `high detail` |
 
 ---
 
 ## 3. Modificadores que AJUDAM o depth map
 
-Inclua sempre que possível (são os que mais melhoram a separação de planos):
+Inclua sempre que possível (sêo os que mais melhoram a separaçêo de planos):
 
 - **Profundidade explícita:** `layered depth`, `strong sense of depth`,
   `foreground midground background clearly separated`, `deep perspective`.
@@ -74,11 +74,11 @@ Inclua sempre que possível (são os que mais melhoram a separação de planos):
   gradiente de profundidade limpo que o Depth-Anything lê muito bem.)
 - **Depth of field / bokeh:** `shallow depth of field`, `blurred foreground`,
   `bokeh background`. (Foco seletivo = pistas fortes de distância.)
-- **Sobreposição / occlusion:** `objects overlapping at different distances`,
+- **Sobreposiçêo / occlusion:** `objects overlapping at different distances`,
   `framed by foreground elements`.
 - **Perspectiva:** `leading lines`, `vanishing point`, `low angle wide lens`.
 - **Partículas no ar:** `floating dust`, `embers`, `snow drifting` — além de
-  profundidade, dão âncora para partículas reais no Three.js depois.
+  profundidade, dêo âncora para partículas reais no Three.js depois.
 
 ---
 
@@ -86,16 +86,16 @@ Inclua sempre que possível (são os que mais melhoram a separação de planos):
 
 | Evite | Por quê |
 |---|---|
-| Composição **chapada / frontal** (flat lay, retrato em fundo liso) | Depth map fica uniforme; parallax morre |
+| Composiçêo **chapada / frontal** (flat lay, retrato em fundo liso) | Depth map fica uniforme; parallax morre |
 | **Fundo colado** no sujeito (parede atrás da cabeça) | Sem faixa de distância distinta |
 | **Tudo em foco** com lente muito fechada (`f/16`, deep focus) sem outras pistas | Sem DOF, perde uma pista de profundidade |
 | **Vista aérea top-down** | Comprime profundidade num plano só |
-| Sujeito **centralizado preenchendo o quadro inteiro** | Não sobra foreground nem background para mover |
+| Sujeito **centralizado preenchendo o quadro inteiro** | Nêo sobra foreground nem background para mover |
 | **Reflexos/espelhos complexos**, vidro, grades finas | Depth-Anything erra; bordas tremem no parallax |
 | **Bordas do sujeito muito perto da margem** do quadro | Parallax revela bordas vazias; deixe respiro |
 
-Regra prática: imagine **três cartões de papelão** em distâncias diferentes
-(perto, médio, longe). Se sua descrição não consegue mapear nesses três cartões,
+Regra prática: imagine **três cartões de papelêo** em distâncias diferentes
+(perto, médio, longe). Se sua descriçêo nêo consegue mapear nesses três cartões,
 ela vai animar mal.
 
 ---
@@ -114,7 +114,7 @@ shot on [lens], shallow depth of field, layered depth,
 --ar 16:9
 ```
 
-Versão genérica preenchida:
+Versêo genérica preenchida:
 
 ```text
 a lone figure standing on a rocky cliff,
@@ -225,7 +225,7 @@ strong sense of depth, heavy grain,
 --ar 2.39:1
 ```
 
-### 6.7 (Bônus) Ação / épico colorido
+### 6.7 (Bônus) Açêo / épico colorido
 
 ```text
 a warrior charging across a battlefield at dawn,
@@ -246,8 +246,8 @@ strong sense of depth, high detail,
 
 - [ ] Dá para apontar **foreground, midground e background** distintos?
 - [ ] Há **névoa, DOF ou perspectiva** separando os planos?
-- [ ] O sujeito tem **respiro** nas bordas (não coladinho na margem)?
+- [ ] O sujeito tem **respiro** nas bordas (nêo coladinho na margem)?
 - [ ] Sem reflexos/grades finas que façam o depth map tremer?
-- [ ] Proporção e resolução corretas para a cena?
+- [ ] Proporçêo e resoluçêo corretas para a cena?
 - [ ] (Após rodar o depth map) o mapa mostra **gradiente claro→escuro**,
-      não uma chapa cinza uniforme?
+      nêo uma chapa cinza uniforme?

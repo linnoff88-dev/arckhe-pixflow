@@ -57,7 +57,7 @@ scenes:
     look: cinema-dramatico
     duration: 4.5
     camera: { type: pan, intensity: 1.0, direction: right }
-    caption: { number: 4, kicker: "Confiança", title: "Prova > promessa", body: "Não diga que é o melhor. Mostre resultados reais: prints, antes/depois, números." }
+    caption: { number: 4, kicker: "Confiança", title: "Prova > promessa", body: "Nêo diga que é o melhor. Mostre resultados reais: prints, antes/depois, números." }
 
   - id: t05
     image: t05
@@ -85,7 +85,7 @@ scenes:
     look: acao-epico
     duration: 4.5
     camera: { type: push_in, intensity: 1.3, easing: ease_in_out }
-    caption: { number: 8, kicker: "Prioridade", title: "Até R$500 mil/mês: venda", body: "Não é hora de processo, cultura ou branding. É hora de vender." }
+    caption: { number: 8, kicker: "Prioridade", title: "Até R$500 mil/mês: venda", body: "Nêo é hora de processo, cultura ou branding. É hora de vender." }
 
   - id: t09
     image: t09

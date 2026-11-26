@@ -15,7 +15,7 @@ Use-o como um meta-prompt que você (ou um agente) executa em sequência.
 
 ```
 LOGLINE:      [1 frase: o filme em uma linha]
-DURAÇÃO:      [ex.: ~30s]
+DURAÇêO:      [ex.: ~30s]
 FORMATO:      [16:9 cinema | 9:16 Reels]
 LOOK:         [preset de 03-prompt-look-presets.md, ex.: cinema-dramatico]
 TOM:          [contemplativo | tenso | épico | nostálgico | onírico]
@@ -30,29 +30,29 @@ RESTRIÇÕES:   [nº de cenas alvo, nada de pessoas, etc.]
 ### Passo 1 — Decupar em cenas
 
 Quebre a logline em **3–6 batidas narrativas** (início → desenvolvimento →
-clímax/resolução). Cada batida = 1 cena = 1 imagem-base. Calcule a duração por
-cena: `duração_total / nº_cenas`, ajustando ±2s por peso dramático.
+clímax/resoluçêo). Cada batida = 1 cena = 1 imagem-base. Calcule a duraçêo por
+cena: `duraçêo_total / nº_cenas`, ajustando ±2s por peso dramático.
 
 Saída do passo 1 (rascunho em PT-BR):
 
 ```
-CENA 1 — [batida]: [o que se vê] | [duração]
-CENA 2 — [batida]: [o que se vê] | [duração]
+CENA 1 — [batida]: [o que se vê] | [duraçêo]
+CENA 2 — [batida]: [o que se vê] | [duraçêo]
 ...
 ```
 
-### Passo 2 — Escolher câmera + transição por cena
+### Passo 2 — Escolher câmera + transiçêo por cena
 
 Para cada cena, escolha um movimento (de `02-prompt-roteiro-de-movimento.md`
 §1.1) que sirva a batida:
 
-- abertura / revelação de mundo → `pull_out` ou `pan`
-- aproximação emocional / tensão → `push_in`
+- abertura / revelaçêo de mundo → `pull_out` ou `pan`
+- aproximaçêo emocional / tensêo → `push_in`
 - dar volume ao sujeito → `orbit`
-- contemplação → `float` / `ken_burns`
+- contemplaçêo → `float` / `ken_burns`
 - impacto / clímax → `static` (deixa o efeito falar)
 
-E a transição de saída (corte seco no clímax, crossfade no contemplativo etc.).
+E a transiçêo de saída (corte seco no clímax, crossfade no contemplativo etc.).
 
 ### Passo 3 — Escrever os prompts de imagem
 
@@ -62,13 +62,13 @@ Para cada cena, gere **um prompt flux2-klein** seguindo o template de
 
 Saída: um bloco de prompt em inglês por cena.
 
-### Passo 4 — Rodar a cadeia de geração
+### Passo 4 — Rodar a cadeia de geraçêo
 
 ```
 para cada cena:
   flux2-klein(prompt)         → img/cenaN.png
   Depth-Anything-V2(img)      → depth/cenaN.png
-  (checar depth map: gradiente claro? senão, regerar imagem)
+  (checar depth map: gradiente claro? senêo, regerar imagem)
 ```
 
 ### Passo 5 — Montar o movie spec
@@ -89,7 +89,7 @@ imagens estáticas (flux2-klein) em filme via parallax 2.5D + efeitos em código
 
 IDEIA DO FILME:
   Logline: <...>
-  Duração alvo: <...>
+  Duraçêo alvo: <...>
   Formato: <16:9 | 9:16>
   Look (preset): <cinema-dramatico | retro-vhs | sci-fi-cyberpunk |
                   sonho-etereo | noir | acao-epico>
@@ -99,7 +99,7 @@ IDEIA DO FILME:
 
 TAREFA:
 1. Decupe em 3–6 cenas (batidas narrativas). Para cada uma: título, o que se vê,
-   duração em segundos, movimento de câmera, transição de saída.
+   duraçêo em segundos, movimento de câmera, transiçêo de saída.
 2. Para cada cena, escreva UM prompt em inglês para o flux2-klein seguindo a
    estrutura: [subject][foreground][midground][background][lighting]
    [lens/DOF][atmosphere/depth cues][palette][style][--ar]. SEMPRE com três
@@ -123,16 +123,16 @@ REGRAS:
 **Entrada:**
 
 ```
-Logline: Um astronauta acorda sozinho numa estação à deriva e vê a Terra
+Logline: Um astronauta acorda sozinho numa estaçêo à deriva e vê a Terra
          pela última vez.
-Duração: ~24s | Formato: 16:9 | Look: cinema-dramatico | Tom: melancólico
+Duraçêo: ~24s | Formato: 16:9 | Look: cinema-dramatico | Tom: melancólico
 ```
 
 **Passo 1 — cenas:**
 
 ```
 CENA 1 — Despertar: olho abrindo no escuro do capacete | 6s | push_in | crossfade
-CENA 2 — A estação morta: corredor à deriva, luzes piscando | 6s | pan | dip_to_black
+CENA 2 — A estaçêo morta: corredor à deriva, luzes piscando | 6s | pan | dip_to_black
 CENA 3 — A janela: astronauta flutua até a vigia | 6s | float | crossfade
 CENA 4 — A Terra: planeta visto pela vigia, silêncio | 6s | static | dip_to_white
 ```
@@ -193,6 +193,6 @@ scenes:
 - [ ] Câmera de cada cena **serve à batida** narrativa?
 - [ ] Look consistente (mesmo LUT/grain via `defaults`)?
 - [ ] Transições contam a história (corte no impacto, dissolve no calmo)?
-- [ ] Duração total bate com a meta?
+- [ ] Duraçêo total bate com a meta?
 - [ ] Movie spec **valida** (todas as `image` existem em `assets.images`)?
 - [ ] Áudio/trilha definidos; beat sync se for ritmado?

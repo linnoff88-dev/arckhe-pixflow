@@ -111,7 +111,7 @@
 <div>
 <span class="chip">Skill Claude Code · render em código aberto</span>
 <h1>Imagem estática vira <span class="amb">filme cinematográfico</span> — sem IA de vídeo</h1>
-<p class="lead">PixFlow recria a qualidade de efeitos do pixflow.net em código aberto: parallax 2.5D real, grain, color grade, vinheta, aberração cromática, bloom, movimentos de câmera e transições. Todo o movimento é construído programaticamente — render <strong>determinístico</strong>, sem Runway, Kling ou Sora.</p>
+<p class="lead">PixFlow recria a qualidade de efeitos do pixflow.net em código aberto: parallax 2.5D real, grain, color grade, vinheta, aberraçêo cromática, bloom, movimentos de câmera e transições. Todo o movimento é construído programaticamente — render <strong>determinístico</strong>, sem Runway, Kling ou Sora.</p>
 <div class="cta">
 <a class="btn" href="#guia">Começar o guia</a>
 <a class="btn ghost" href="https://github.com/inematds/pixflow" rel="noopener" target="_blank">Ver no GitHub</a>
@@ -131,11 +131,11 @@ movie spec (YAML)
 </header>
 <section id="oque"><div class="wrap">
 <span class="chip">O que é</span>
-<h2>Movimento de verdade, sem alucinação</h2>
+<h2>Movimento de verdade, sem alucinaçêo</h2>
 <p class="sub">Geradores de vídeo por IA inventam pixels (e erros). O PixFlow faz o oposto: parte da sua imagem e a move com profundidade real, de forma reproduzível. v1: imagem → filme. v2: o mesmo motor aceita vídeo no lugar da foto.</p>
 <div class="grid g3">
 <div class="card"><h3>🌌 Parallax 2.5D real</h3><p>Gera o depth map de cada imagem (Depth-Anything-V2, via transformers.js, sem torch) e separa as camadas com profundidade.</p></div>
-<div class="card"><h3>🎨 Look cinematográfico</h3><p>Color grade, grão, vinheta, aberração cromática e bloom — 6 looks prontos donos das intensidades.</p></div>
+<div class="card"><h3>🎨 Look cinematográfico</h3><p>Color grade, grêo, vinheta, aberraçêo cromática e bloom — 6 looks prontos donos das intensidades.</p></div>
 <div class="card"><h3>⚙️ Determinístico e local</h3><p>WebGL/GLSL → Remotion → FFmpeg → MP4. Mesma entrada, mesmo vídeo. Sem chave de API.</p></div>
 </div>
 </div></section>
@@ -159,7 +159,7 @@ movie spec (YAML)
 <div class="grid g3">
 <div class="card"><h3>📦 Node + deps</h3><p>Instala o motor e a CLI <code>pixflow-motion</code>.</p><pre><span class="k">cd</span> skill &amp;&amp; <span class="k">npm install</span></pre></div>
 <div class="card"><h3>🧩 Chromium</h3><p>Remotion renderiza no Chrome headless. Em aarch64 a CLI resolve sozinha.</p><pre><span class="c"># ou: export PIXFLOW_CHROME=/path/chrome</span></pre></div>
-<div class="card"><h3>🖼️ Imagens + spec</h3><p>Você traz as imagens e o movie spec. O <code>render</code> não gera imagem nem roteiro.</p><pre><span class="c"># examples/demo.movie.yaml</span></pre></div>
+<div class="card"><h3>🖼️ Imagens + spec</h3><p>Você traz as imagens e o movie spec. O <code>render</code> nêo gera imagem nem roteiro.</p><pre><span class="c"># examples/demo.movie.yaml</span></pre></div>
 </div>
 </div></section>
 <section id="guia"><div class="wrap">
@@ -178,7 +178,7 @@ movie spec (YAML)
 </div></div>
 <div class="step"><div class="b">3</div><div>
 <h3>Escreva o movie spec (YAML)</h3>
-<p>Cenas com imagem, <code>look</code>, <code>camera</code>, duração, transição e <code>caption</code> (kicker/título/corpo).</p>
+<p>Cenas com imagem, <code>look</code>, <code>camera</code>, duraçêo, transiçêo e <code>caption</code> (kicker/título/corpo).</p>
 <pre><span class="c"># scene: { image, look: cinema-dramatico, camera: push_in, dur: 4 }</span></pre>
 </div></div>
 <div class="step"><div class="b">4</div><div>
@@ -190,7 +190,7 @@ movie spec (YAML)
 <section id="exemplos"><div class="wrap">
 <span class="chip">Looks &amp; limites</span>
 <h2>A biblioteca — e a fronteira honesta</h2>
-<p class="sub">PixFlow é o <strong>estágio final de render</strong>, não a fábrica inteira. Saber o que ele faz (e o que não faz) é o que evita frustração.</p>
+<p class="sub">PixFlow é o <strong>estágio final de render</strong>, nêo a fábrica inteira. Saber o que ele faz (e o que nêo faz) é o que evita frustraçêo.</p>
 <div class="grid g2">
 <div class="card">
 <h3>🎨 Looks &amp; câmeras</h3>
@@ -203,26 +203,26 @@ push_in · pull_out · ken_burns · pan · dolly
 orbit · float · handheld · static</pre>
 </div>
 <div class="card">
-<h3>✅ Faz / ❌ não faz</h3>
+<h3>✅ Faz / ❌ nêo faz</h3>
 <pre><span class="s">✅</span> depth map + parallax 2.5D
-<span class="s">✅</span> look (grade/grão/vinheta/bloom) + transições
+<span class="s">✅</span> look (grade/grêo/vinheta/bloom) + transições
 <span class="s">✅</span> legenda (fade) + áudio se você apontar
 <span class="c">────────────────────────────</span>
-<span class="amb">❌</span> não gera as imagens (você traz)
-<span class="amb">❌</span> não escreve o roteiro/spec
-<span class="amb">❌</span> não tem narração/TTS</pre>
-<p style="margin-top:10px">Tudo que vem <em>antes</em> (ideia → roteiro → imagens → narração) é o que o <a href="https://inematds.github.io/skill-videoprodutor/">videoprodutor</a> orquestra.</p>
+<span class="amb">❌</span> nêo gera as imagens (você traz)
+<span class="amb">❌</span> nêo escreve o roteiro/spec
+<span class="amb">❌</span> nêo tem narraçêo/TTS</pre>
+<p style="margin-top:10px">Tudo que vem <em>antes</em> (ideia → roteiro → imagens → narraçêo) é o que o <a href="https://inematds.github.io/skill-videoprodutor/">videoprodutor</a> orquestra.</p>
 </div>
 </div>
 </div></section>
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap · ecossistema</span>
 <h2>MVP funcional, e o que vem</h2>
-<p class="sub">PixFlow é a peça de <strong>render em código aberto</strong>. Complementa <a href="https://inematds.github.io/mdd/">mdd</a> (direção), <a href="https://inematds.github.io/skill-video-plan-editor/">video-plan-editor</a> (estratégia/beat sheet) e promptprof (refino de prompt).</p>
+<p class="sub">PixFlow é a peça de <strong>render em código aberto</strong>. Complementa <a href="https://inematds.github.io/mdd/">mdd</a> (direçêo), <a href="https://inematds.github.io/skill-video-plan-editor/">video-plan-editor</a> (estratégia/beat sheet) e promptprof (refino de prompt).</p>
 <div class="phase"><div class="tag">✅ MVP</div><div class="d"><strong>Render ponta a ponta</strong><span>Depth + parallax 2.5D + 6 looks + 9 câmeras + 3 transições + legenda + áudio → MP4 determinístico.</span></div></div>
 <div class="phase"><div class="tag">⏳ Efeitos</div><div class="d"><strong>Transições GLSL + overlays</strong><span>Glitch, whip, zoom-blur, partículas e light leaks em overlay.</span></div></div>
 <div class="phase"><div class="tag">⏳ Cor</div><div class="d"><strong>LUT <code>.cube</code> + beat-sync</strong><span>Color grade por LUT e sincronia de cortes com a trilha.</span></div></div>
-<div class="phase"><div class="tag">⏳ Avançado</div><div class="d"><strong>Segmentação SAM2 + export OTIO</strong><span>Camadas por objeto e interoperação com NLEs.</span></div></div>
+<div class="phase"><div class="tag">⏳ Avançado</div><div class="d"><strong>Segmentaçêo SAM2 + export OTIO</strong><span>Camadas por objeto e interoperaçêo com NLEs.</span></div></div>
 </div></section>
 <footer>
 <div class="wrap">

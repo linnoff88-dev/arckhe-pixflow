@@ -1,13 +1,13 @@
-# 07 — Displacement, Turbulência e Distorção
+# 07 — Displacement, Turbulência e Distorçêo
 
-> Família: Distorção · Ferramenta: SVG feTurbulence+feDisplacementMap / GLSL com ruído · Dificuldade: 3 · Versão: ambos
+> Família: Distorçêo · Ferramenta: SVG feTurbulence+feDisplacementMap / GLSL com ruído · Dificuldade: 3 · Versêo: ambos
 > Volta para o [[00-INDEX]]
 
 ## O que é
 
-Deformar a imagem deslocando suas coordenadas de amostragem (UV) a partir de uma textura de ruído ou função matemática. Gera **heat haze** (ar quente tremulando), **water ripple** (ondulação líquida), **dream warp** (distorção onírica) e o look **VHS/CRT** (distorção horizontal + ruído).
+Deformar a imagem deslocando suas coordenadas de amostragem (UV) a partir de uma textura de ruído ou funçêo matemática. Gera **heat haze** (ar quente tremulando), **water ripple** (ondulaçêo líquida), **dream warp** (distorçêo onírica) e o look **VHS/CRT** (distorçêo horizontal + ruído).
 
-**Recria do PixFlow:** Fish Eye / WideVision (distorção de lente), Optic FX Prism, PX-VHS / PX-CRT (distorções de fita/tubo), e os "warps" dos templates psicodélicos/VFX.
+**Recria do PixFlow:** Fish Eye / WideVision (distorçêo de lente), Optic FX Prism, PX-VHS / PX-CRT (distorções de fita/tubo), e os "warps" dos templates psicodélicos/VFX.
 
 Princípio único: **`uv += deslocamento(ruído, tempo)` antes de amostrar a textura.** O que muda é a fonte do deslocamento e como ele evolui no tempo.
 
@@ -45,12 +45,12 @@ Nativo no browser. Aplica a qualquer elemento HTML/imagem via `filter`. `feTurbu
 | `type` | `fractalNoise` (suave, nuvens) vs `turbulence` (mais áspero/marmorizado) |
 | `baseFrequency` | Escala do ruído. Baixo = ondas largas; alto = tremor fino. X e Y separados criam anisotropia |
 | `numOctaves` | Detalhe/camadas do ruído (1–4) |
-| `scale` (no displacement) | Intensidade da distorção em px |
-| `seed` | Padrão do ruído |
+| `scale` (no displacement) | Intensidade da distorçêo em px |
+| `seed` | Padrêo do ruído |
 
 **Heat haze em SVG:** `baseFrequency="0.01 0.04"` (vertical mais frequente que horizontal, como ar subindo), `scale="8"` (sutil), animando `baseFrequency` lentamente.
 
-> Limitação: SVG filters distorcem o elemento todo igualmente e não reagem ao depth da cena. Para distorção localizada/3D, use GLSL.
+> Limitaçêo: SVG filters distorcem o elemento todo igualmente e nêo reagem ao depth da cena. Para distorçêo localizada/3D, use GLSL.
 
 ---
 
@@ -68,7 +68,7 @@ uniform sampler2D uNoise;     // textura de ruído tileável (RG = direções)
 uniform float uTime;
 uniform float uStrength;      // intensidade (ex: 0.02)
 uniform float uScale;         // escala do ruído (ex: 2.0)
-uniform float uSpeed;         // velocidade da animação (ex: 0.1)
+uniform float uSpeed;         // velocidade da animaçêo (ex: 0.1)
 varying vec2 vUv;
 
 void main(){
@@ -83,7 +83,7 @@ void main(){
 
 ### Ruído procedural (sem textura externa)
 
-Se preferir não carregar PNG, gere o deslocamento com seno/valor-noise:
+Se preferir nêo carregar PNG, gere o deslocamento com seno/valor-noise:
 
 ```glsl
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -121,9 +121,9 @@ gl_FragColor = texture2D(uImage, vUv + disp);
 
 Params: amplitude `0.002–0.006` (sutil!), frequência alta (`30–50`). Combine com leve tint quente.
 
-### Water ripple (ondulação líquida)
+### Water ripple (ondulaçêo líquida)
 
-Ondas concêntricas a partir de um ponto (gota) ou ondulação contínua (superfície d'água).
+Ondas concêntricas a partir de um ponto (gota) ou ondulaçêo contínua (superfície d'água).
 
 ```glsl
 // ripple concêntrico a partir do centro
@@ -137,9 +137,9 @@ gl_FragColor = texture2D(uImage, vUv + disp);
 
 Params: `50.0` = nº de ondas; `exp(-d*4.0)` = amortecimento (gota); remova o `exp` para superfície contínua. Para água parada, some duas senoides cruzadas em X e Y.
 
-### Dream warp (distorção onírica)
+### Dream warp (distorçêo onírica)
 
-Ruído de baixa frequência, lento e amplo, dando sensação de sonho/memória. Bom com blur leve e LUT desaturada.
+Ruído de baixa frequência, lento e amplo, dando sensaçêo de sonho/memória. Bom com blur leve e LUT desaturada.
 
 ```glsl
 vec2 disp;
@@ -151,7 +151,7 @@ gl_FragColor = texture2D(uImage, vUv + disp);
 
 ### VHS / CRT (recria PX-VHS / PX-CRT)
 
-Combina displacement horizontal por linha + RGB split + scanlines + ruído. Junta esta página com [[02-transicoes]] (RGB split) e [[04-grain-luts-colorgrade]] (grão).
+Combina displacement horizontal por linha + RGB split + scanlines + ruído. Junta esta página com [[02-transicoes]] (RGB split) e [[04-grain-luts-colorgrade]] (grêo).
 
 ```glsl
 // jitter horizontal por linha (tracking ruim da fita)
@@ -172,7 +172,7 @@ col *= 0.85 + 0.15 * sin(vUv.y * 800.0);
 gl_FragColor = vec4(col, 1.0);
 ```
 
-Adicione grão por cima ([[04-grain-luts-colorgrade]]) e uma leve curvatura/vinheta para o look CRT.
+Adicione grêo por cima ([[04-grain-luts-colorgrade]]) e uma leve curvatura/vinheta para o look CRT.
 
 ---
 
@@ -214,8 +214,8 @@ composer.addPass(distortPass);
 | VHS/CRT | 0.004–0.01 | — | rápido | retrô, glitch |
 
 - **Sutileza no haze.** Heat haze bom é quase imperceptível — só se nota quando some. `uStrength` acima de ~0.008 vira "vidro derretendo".
-- **Amorteça o ripple.** Sem o `exp(-d)`, a ondulação parece falsa. Ondas perdem energia com a distância.
+- **Amorteça o ripple.** Sem o `exp(-d)`, a ondulaçêo parece falsa. Ondas perdem energia com a distância.
 - **Dream = lento + amplo + dessaturado.** Combine warp com blur leve, LUT fria/desaturada ([[04-grain-luts-colorgrade]]) e talvez bokeh ([[03-particulas-e-atmosfera]]).
-- **VHS é uma pilha.** Sozinho o jitter não convence: precisa de RGB split + scanlines + grão + leve tracking + saturação alta. É a soma que vende o retrô.
-- **Distorção como acento de transição.** Um displacement forte que decai a zero no início de uma cena (ver [[02-transicoes]], displacement transition) dá entrada com personalidade.
+- **VHS é uma pilha.** Sozinho o jitter nêo convence: precisa de RGB split + scanlines + grêo + leve tracking + saturaçêo alta. É a soma que vende o retrô.
+- **Distorçêo como acento de transiçêo.** Um displacement forte que decai a zero no início de uma cena (ver [[02-transicoes]], displacement transition) dá entrada com personalidade.
 - **Respeite o sujeito.** Distorcer o rosto/produto principal incomoda. Module por máscara (SAM2, [[01-parallax-2.5d]]) ou por gradiente para distorcer só o fundo/bordas.

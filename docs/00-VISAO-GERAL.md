@@ -1,7 +1,7 @@
 # PixFlow → Filmes a partir de imagens estáticas (em código aberto)
 
 > **Doc-mestre.** Amarra toda a base de conhecimento deste projeto: o que o PixFlow oferece,
-> a cadeia de produção recomendada, e como usar a biblioteca de efeitos + padrões de prompt
+> a cadeia de produçêo recomendada, e como usar a biblioteca de efeitos + padrões de prompt
 > para construir vídeos cinematográficos a partir de imagens estáticas — **sem geradores de vídeo IA**.
 
 ---
@@ -14,9 +14,9 @@ completos** com movimento e profundidade reais.
 
 - **v1 — Imagem estática:** foto/render (gerado no `flux2-klein`) → profundidade → parallax 2.5D + efeitos → MP4.
 - **v2 — Vídeo:** o mesmo motor aceita textura de vídeo no lugar da foto; os mesmos shaders de efeito,
-  grade e transição se aplicam. A arquitetura já nasce pronta pra isso.
+  grade e transiçêo se aplicam. A arquitetura já nasce pronta pra isso.
 
-**Princípio:** quase tudo que o PixFlow vende é, por baixo, **shader GLSL + overlay + LUT + animação de
+**Princípio:** quase tudo que o PixFlow vende é, por baixo, **shader GLSL + overlay + LUT + animaçêo de
 câmera**. Logo, é reproduzível em código, sem assinatura e sem gerador de vídeo.
 
 ---
@@ -36,9 +36,9 @@ sci-fi/HUD, glitch, tipografia cinética 3D, action VFX. Prints reais em [`scree
 
 ---
 
-## 3. Cadeia de produção recomendada
+## 3. Cadeia de produçêo recomendada
 
-Decisão técnica completa em [`research/03-cadeia-recomendada.md`](research/03-cadeia-recomendada.md).
+Decisêo técnica completa em [`research/03-cadeia-recomendada.md`](research/03-cadeia-recomendada.md).
 
 ```
 IMAGEM (flux2-klein)
@@ -52,7 +52,7 @@ IMAGEM (flux2-klein)
    • transições (glitch, RGB split, zoom blur, whip pan)    → efeitos/02
    • grain de filme + LUT 3D (.cube) = color grade cinema   → efeitos/04
    • light leaks (overlay ProRes via blend screen)          → efeitos/05
-   • displacement / turbulência / distorção                 → efeitos/07
+   • displacement / turbulência / distorçêo                 → efeitos/07
    • texto cinematográfico (GSAP / TextGeometry)            → efeitos/06
         ↓
   REMOTION (orquestrador) — timeline, múltiplas cenas, sync com música (librosa → beats JSON)
@@ -60,9 +60,9 @@ IMAGEM (flux2-klein)
   FFmpeg → MP4 / ProRes final (+ áudio / SFX)
 ```
 
-**Stack:** Three.js + GLSL (motor) · Depth-Anything-V2 (profundidade) · SAM2 (segmentação) ·
+**Stack:** Three.js + GLSL (motor) · Depth-Anything-V2 (profundidade) · SAM2 (segmentaçêo) ·
 Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fogo volumétrico pesado.
-**After Effects está fora** (não roda no Linux).
+**After Effects está fora** (nêo roda no Linux).
 
 ---
 
@@ -71,10 +71,10 @@ Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fo
 ### `research/` — pesquisa-fonte
 - `01-catalogo-pixflow.md` — catálogo completo do site + modelo de negócio.
 - `02-tecnicas-e-acesso.md` — como acessar/aprender + técnicas por trás de cada efeito.
-- `03-cadeia-recomendada.md` — comparação de stacks e recomendação final.
+- `03-cadeia-recomendada.md` — comparaçêo de stacks e recomendaçêo final.
 
 ### `efeitos/` — biblioteca de receitas (com código GLSL/Three.js/Remotion real)
-- `00-INDEX.md` — índice: Efeito PixFlow → Técnica → Ferramenta → Dificuldade → Versão.
+- `00-INDEX.md` — índice: Efeito PixFlow → Técnica → Ferramenta → Dificuldade → Versêo.
 - `01-parallax-2.5d.md` — **núcleo**: depth map + displacement de UV + camera moves.
 - `02-transicoes.md` — glitch, RGB split, zoom blur, whip pan, dissolve, displacement.
 - `03-particulas-e-atmosfera.md` — poeira, fumaça, faíscas, bokeh; simular vs overlay.
@@ -87,7 +87,7 @@ Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fo
 - `00-INDEX.md` — lógica e ordem de uso (CENA → IMAGEM → MOVIMENTO).
 - `01-prompt-imagem-base.md` — template flux2-klein p/ imagens que animam bem em parallax + 7 exemplos.
 - `02-prompt-roteiro-de-movimento.md` — vocabulário de câmera/efeitos + o **movie spec** (contrato).
-- `03-prompt-look-presets.md` — 6 presets de look (cinema, VHS, sci-fi, sonho, noir, ação/épico).
+- `03-prompt-look-presets.md` — 6 presets de look (cinema, VHS, sci-fi, sonho, noir, açêo/épico).
 - `04-prompt-filme-completo.md` — meta-prompt: da ideia de filme → cenas → imagens → spec final.
 
 ### `screens/` — 14 prints reais do pixflow.net (referência visual).
@@ -98,9 +98,9 @@ Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fo
 
 1. **Ideia → cenas.** Use [`prompts/04-prompt-filme-completo.md`](prompts/04-prompt-filme-completo.md) para decupar a história em cenas.
 2. **Escolha o look.** Pegue um preset em [`prompts/03-prompt-look-presets.md`](prompts/03-prompt-look-presets.md).
-3. **Gere as imagens.** Use [`prompts/01-prompt-imagem-base.md`](prompts/01-prompt-imagem-base.md) no `flux2-klein` (boa separação de planos!).
+3. **Gere as imagens.** Use [`prompts/01-prompt-imagem-base.md`](prompts/01-prompt-imagem-base.md) no `flux2-klein` (boa separaçêo de planos!).
 4. **Escreva o movie spec.** Formato em [`prompts/02-prompt-roteiro-de-movimento.md`](prompts/02-prompt-roteiro-de-movimento.md) (YAML `pixflow.movie/v1`).
-5. **Monte os efeitos.** Use as receitas de [`efeitos/`](efeitos/00-INDEX.md) para cada cena/transição.
+5. **Monte os efeitos.** Use as receitas de [`efeitos/`](efeitos/00-INDEX.md) para cada cena/transiçêo.
    *(Hoje manual; na fase (b) a skill `pixflow-motion` consome o spec e renderiza sozinha.)*
 
 ---
@@ -119,7 +119,7 @@ A interface entre os padrões de prompt (hoje) e a skill executável (fase b). Y
 Com a base de conhecimento pronta (fase a, **concluída**), a fase (b) constrói a skill que **executa** a cadeia:
 
 - Recebe `movie spec` + imagens → roda Depth-Anything → renderiza Three.js/GLSL → orquestra no Remotion → encoda no FFmpeg.
-- Presets de look já mapeados (cinema, VHS, sci-fi, sonho, noir, ação).
+- Presets de look já mapeados (cinema, VHS, sci-fi, sonho, noir, açêo).
 - Exige instalar dependências pesadas (Node/Remotion, Python/Depth-Anything, FFmpeg) no ambiente.
 
 > Pendência registrada: iniciar a fase (b) quando o usuário aprovar a base atual.

@@ -1,16 +1,16 @@
-# Padrão geral do ecossistema (compatível com o mercado)
+# Padrêo geral do ecossistema (compatível com o mercado)
 
-> Um padrão único para as 4 ferramentas (pixflow, mdd, video-plan-editor, promptprof) trocarem
-> dados sem fricção, **reusando formatos de mercado** em vez de inventar os nossos.
-> Resolve os pontos 2 (specs incompatíveis), 3 (padrão geral de mercado), 4 (efeitos pertencem ao estilo)
+> Um padrêo único para as 4 ferramentas (pixflow, mdd, video-plan-editor, promptprof) trocarem
+> dados sem fricçêo, **reusando formatos de mercado** em vez de inventar os nossos.
+> Resolve os pontos 2 (specs incompatíveis), 3 (padrêo geral de mercado), 4 (efeitos pertencem ao estilo)
 > e 5 (beat_sync × timing travado).
 
 ## Princípio: 4 camadas, cada uma com um formato de mercado
 
 ```
-INTENÇÃO/DIREÇÃO        →  brief (mdd / vpe / promptprof)        [interno]
-TIMELINE/INTERCÂMBIO    →  OpenTimelineIO (.otio)                [PADRÃO DE MERCADO]
-LOOK / COR              →  LUT .cube  +  ASC CDL                 [PADRÃO DE MERCADO]
+INTENÇêO/DIREÇêO        →  brief (mdd / vpe / promptprof)        [interno]
+TIMELINE/INTERCÂMBIO    →  OpenTimelineIO (.otio)                [PADRêO DE MERCADO]
+LOOK / COR              →  LUT .cube  +  ASC CDL                 [PADRêO DE MERCADO]
 RENDER                  →  pixflow (código)  ou  IA (via mdd)    [interno]
 ```
 
@@ -21,7 +21,7 @@ O nosso `movie spec` YAML continua sendo a camada de render do pixflow, mas ganh
 
 ## Ponto 2 — Resolver specs incompatíveis: OpenTimelineIO como pivô
 
-**OpenTimelineIO (OTIO)** é o padrão aberto da indústria (Pixar/ASWF) para intercâmbio de timeline.
+**OpenTimelineIO (OTIO)** é o padrêo aberto da indústria (Pixar/ASWF) para intercâmbio de timeline.
 Lê e escreve **Premiere XML, Final Cut FCPXML, DaVinci Resolve, EDL, AAF**. Isso dá compatibilidade
 de mercado de graça: qualquer plano nosso pode abrir num editor profissional, e vice-versa.
 
@@ -29,27 +29,27 @@ de mercado de graça: qualquer plano nosso pode abrir num editor profissional, e
   - **vpe** `plano-edicao.json` → `.otio` (beats viram clips com markers).
   - **mdd** storyboard (bloco 04) → `.otio` (cada painel = um clip + marker de câmera/efeito).
   - **pixflow** `movie spec` ↔ `.otio` (cenas ⇄ clips; câmera/efeitos em metadata namespaced `pixflow`).
-- Conversores ficam em `tools/` (um por ferramenta), não middleware ad-hoc espalhado.
-- Metadados específicos vão em `metadata["pixflow"]`, `metadata["mdd"]` — OTIO carrega sem perder, e o que não entende ignora.
+- Conversores ficam em `tools/` (um por ferramenta), nêo middleware ad-hoc espalhado.
+- Metadados específicos vêo em `metadata["pixflow"]`, `metadata["mdd"]` — OTIO carrega sem perder, e o que nêo entende ignora.
 
 > Resultado: um único pivô. mdd → OTIO → pixflow. vpe → OTIO → pixflow. E qualquer um → Premiere/Resolve.
 
 ---
 
-## Ponto 3 — Padrão geral de presets/look, compatível com mercado
+## Ponto 3 — Padrêo geral de presets/look, compatível com mercado
 
 Um registro único: `presets-central/presets.v1.json`. Cada preset é **superset** que **exporta para os
 formatos de mercado** (LUT `.cube` e ASC CDL), em vez de cada projeto guardar o seu.
 
 Padrões de mercado adotados:
 - **Cor:** arquivo **LUT `.cube`** (Adobe/Resolve/FFmpeg `lut3d`) + **ASC CDL** (slope/offset/power/saturation) — universais.
-- **Lentes/câmera:** nomenclatura padrão (`24mm`, `35mm`, `50mm`, `85mm`, `anamórfica`; `push_in`, `dolly`, `orbit`, `ken_burns`, `whip_pan`).
+- **Lentes/câmera:** nomenclatura padrêo (`24mm`, `35mm`, `50mm`, `85mm`, `anamórfica`; `push_in`, `dolly`, `orbit`, `ken_burns`, `whip_pan`).
 - **Film emulation:** referência por nome de estoque quando aplicável (ex.: `kodak_2383`, `fuji_3513`).
 
 ### Schema do preset (resolve também o ponto 4)
 
-O estilo **é dono** das intensidades dos efeitos. Nada de tabela de tradução separada — "sutil/médio/forte"
-são apelidos que o próprio preset resolve em número:
+O estilo **é dono** das intensidades dos efeitos. Nada de tabela de traduçêo separada — "sutil/médio/forte"
+sêo apelidos que o próprio preset resolve em número:
 
 ```json
 {
@@ -76,9 +76,9 @@ são apelidos que o próprio preset resolve em número:
 
 ---
 
-## Ponto 4 — Efeitos são propriedade do estilo (confirmado)
+## Ponto 4 — Efeitos sêo propriedade do estilo (confirmado)
 
-Já embutido acima: não existe tabela global de "light/medium/strong → número". Cada preset carrega
+Já embutido acima: nêo existe tabela global de "light/medium/strong → número". Cada preset carrega
 `effects{}` com números e um `intensity_aliases{}` próprio. O `movie spec` do pixflow só **referencia** o
 preset e, opcionalmente, sobrescreve um efeito pontual na cena.
 
@@ -86,17 +86,17 @@ preset e, opcionalmente, sobrescreve um efeito pontual na cena.
 
 ## Ponto 5 — beat_sync × cena travada (um flag só)
 
-`beat_sync` alinha cortes à batida da música. Cenas com duração **intencional** (ex.: mdd "congela no ápice 1.5s")
-não podem ser esticadas. Solução única: cada cena declara seu modo de duração.
+`beat_sync` alinha cortes à batida da música. Cenas com duraçêo **intencional** (ex.: mdd "congela no ápice 1.5s")
+nêo podem ser esticadas. Soluçêo única: cada cena declara seu modo de duraçêo.
 
 ```yaml
 scenes:
   - id: climax
     duration: 1.5
-    duration_mode: locked     # locked = beat_sync IGNORA esta cena (duração fixa)
+    duration_mode: locked     # locked = beat_sync IGNORA esta cena (duraçêo fixa)
   - id: transicao
     duration: 2.0
-    duration_mode: flexible   # flexible = beat_sync pode ajustar p/ bater no beat (padrão)
+    duration_mode: flexible   # flexible = beat_sync pode ajustar p/ bater no beat (padrêo)
 ```
 
 - `locked` quando o storyboard marcar timing crítico (freeze, impacto, leitura de texto).

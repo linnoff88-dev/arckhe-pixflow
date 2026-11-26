@@ -49,7 +49,7 @@ const SceneWrapper = ({ scene }) => {
 };
 
 // overlay preto para dip_to_black: FADE real (escurece → preto → clareia),
-// não um flash preto instantâneo.
+// nêo um flash preto instantâneo.
 const DipToBlack = ({ fromFrame, durationFrames }) => {
   const frame = useCurrentFrame();
   const local = frame - fromFrame;

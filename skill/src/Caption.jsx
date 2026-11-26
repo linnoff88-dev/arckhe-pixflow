@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-// Legenda cinematográfica por cena: número, kicker, título e corpo, com scrim e animação rise+fade.
+// Legenda cinematográfica por cena: número, kicker, título e corpo, com scrim e animaçêo rise+fade.
 // caption: { number, kicker, title, body, position: 'bottom'|'center'|'top', align: 'left'|'center', accent }
 export const Caption = ({ caption, durationInFrames }) => {
   const frame = useCurrentFrame();
@@ -19,7 +19,7 @@ export const Caption = ({ caption, durationInFrames }) => {
   const opacity = Math.min(appear, out);
   const rise = interpolate(appear, [0, 1], [40, 0]);
 
-  const u = height / 1080; // escala relativa à resolução
+  const u = height / 1080; // escala relativa à resoluçêo
   const justify = pos === 'center' ? 'center' : pos === 'top' ? 'flex-start' : 'flex-end';
   const items = align === 'center' ? 'center' : 'flex-start';
   const textAlign = align === 'center' ? 'center' : 'left';
