@@ -8,7 +8,7 @@
 //     kind:'ember'|'black'|'white',   //   fundo sintético (cartela/preto/flash) — não gera imagem
 //     reuse:'s02',                    //   reaproveita a imagem de outro shot
 //     cam: C('push_in',{intensity:0.8, amplitude:'sutil', direction:'right', easing:'ease_in_out', breath:0.6}),
-//     look:'cinema-dramatico',        // sonho-etereo|sci-fi-cyberpunk|acao-epico|cinema-dramatico|noir-film|retro-vhs
+//     look:'cARCKHÉ-dramatico',        // sonho-etereo|sci-fi-cyberpunk|acao-epico|cARCKHÉ-dramatico|noir-film|retro-vhs
 //     dur: 2.0,                       // segundos
 //     cap: CAP('fala...') | TITLE('TÍTULO','kicker'),  // opcional (legenda/cartela)
 //     tout:{type:'cut'} }             // OBRIGATÓRIO: cut|crossfade|dip_to_black (+duration)
@@ -27,7 +27,7 @@ const NOIMG = process.argv.includes('--no-img');
 // ====== EDITE: identidade do projeto ======
 const PROJECT = 'meu-trailer';
 const TITLE_TEXT = 'MEU TRAILER';
-const STYLE = 'cinematic, hyperrealistic, vibrant colors, high detail, dramatic volumetric lighting, ' +
+const STYLE = 'cARCKHÉtic, hyperrealistic, vibrant colors, high detail, dramatic volumetric lighting, ' +
   'film grain, shallow depth of field, clear separation between foreground / midground / deep background for parallax';
 
 // helpers
@@ -39,12 +39,12 @@ const TITLE = (title, kicker = '', accent = '#ff6a1a') => ({ title, kicker, posi
 const SHOTS = [
   // exemplos (troque pelos seus):
   { id: 's01', prompt: 'wide establishing shot of ...', cam: C('aerial', { intensity: 1.1, amplitude: 'dramatico', easing: 'ease_out' }), look: 'sonho-etereo', dur: 3.0, tout: { type: 'crossfade', duration: 0.6 } },
-  { id: 's02', prompt: 'close-up of ...', cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 2.5, cap: CAP('uma fala curta.'), tout: { type: 'cut' } },
+  { id: 's02', prompt: 'close-up of ...', cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 2.5, cap: CAP('uma fala curta.'), tout: { type: 'cut' } },
   { id: 's03', kind: 'ember', cam: C('push_in', { intensity: 0.5 }), look: 'acao-epico', dur: 3.5, cap: TITLE(TITLE_TEXT, 'Trailer Oficial'), tout: { type: 'cut' } },
 ];
 
 // ---------- imagens ----------
-const EMBER = 'dark cinematic background of glowing orange embers and floating sparks rising through black smoke, deep pure black background, atmospheric fire particles, no text, empty center';
+const EMBER = 'dark cARCKHÉtic background of glowing orange embers and floating sparks rising through black smoke, deep pure black background, atmospheric fire particles, no text, empty center';
 function solidColor(path, color) {
   if (existsSync(path)) return;
   const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `color=c=${color}:s=1280x720`, '-frames:v', '1', path]);
@@ -90,7 +90,7 @@ function buildYaml() {
 schema: pixflow.movie/v1
 meta: { title: ${TITLE_TEXT}, author: nmaldaner }
 output: { resolution: 1280x720, fps: 30, filename: ${PROJECT}.mp4 }
-defaults: { look: cinema-dramatico, transition_out: { type: cut } }
+defaults: { look: cARCKHÉ-dramatico, transition_out: { type: cut } }
 audio: { track: trilha.wav, volume: 0.92 }
 assets:
   images:

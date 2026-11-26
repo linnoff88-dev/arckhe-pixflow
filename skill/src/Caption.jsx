@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-// Legenda cinematográfica por cena: número, kicker, título e corpo, com scrim e animaçêo rise+fade.
+// Legenda cARCKHÉtográfica por cena: número, kicker, título e corpo, com scrim e animaçêo rise+fade.
 // caption: { number, kicker, title, body, position: 'bottom'|'center'|'top', align: 'left'|'center', accent }
 export const Caption = ({ caption, durationInFrames }) => {
   const frame = useCurrentFrame();

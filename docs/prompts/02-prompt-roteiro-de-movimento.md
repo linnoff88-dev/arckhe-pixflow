@@ -52,7 +52,7 @@ Cada efeito referencia a biblioteca em `docs/efeitos/`. Comuns:
 | `vignette` | escurecimento de bordas | `amount` |
 | `chromatic_aberration` | franja RGB nas bordas | `amount` |
 | `halation` / `bloom` | brilho difuso nas luzes | `threshold`, `intensity` |
-| `letterbox` | barras pretas (cinema) | `ratio` (ex.: 2.39) |
+| `letterbox` | barras pretas (cARCKHÉ) | `ratio` (ex.: 2.39) |
 | `scanlines` / `crt` | linhas e curvatura CRT | `intensity`, `curvature` |
 | `vhs` | tracking, chroma bleed, jitter | `intensity` |
 | `bokeh_dof` | desfoque por profundidade animado | `focus_depth`, `amount` |
@@ -85,7 +85,7 @@ Antes de escrever o YAML, vale rascunhar em PT-BR no formato:
 ```
 CENA 1 — [título curto]
   Imagem:    [prompt ou arquivo da imagem-base]
-  Look:      [preset, ex.: cinema-dramatico]
+  Look:      [preset, ex.: cARCKHÉ-dramatico]
   Câmera:    [push_in lento, intensidade média, easeInOut]
   Efeitos:   [grain leve, LUT teal-orange, partículas de poeira]
   Duraçêo:   [6s]
@@ -142,7 +142,7 @@ output:
 
 # herdado por todas as cenas; cada cena pode sobrescrever
 defaults:
-  look: cinema-dramatico          # ref. a 03-prompt-look-presets.md
+  look: cARCKHÉ-dramatico          # ref. a 03-prompt-look-presets.md
   effects:
     - effect: grain
       intensity: 0.25
@@ -187,7 +187,7 @@ scenes:
   # ---------- CENA 1 ----------
   - id: cena1
     image: cena1_farol            # ref. a assets.images
-    look: cinema-dramatico        # sobrescreve defaults.look se quiser
+    look: cARCKHÉ-dramatico        # sobrescreve defaults.look se quiser
     duration: 7.0                 # segundos
     camera:
       type: push_in

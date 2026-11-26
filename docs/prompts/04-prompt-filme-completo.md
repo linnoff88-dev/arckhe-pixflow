@@ -16,8 +16,8 @@ Use-o como um meta-prompt que você (ou um agente) executa em sequência.
 ```
 LOGLINE:      [1 frase: o filme em uma linha]
 DURAÇêO:      [ex.: ~30s]
-FORMATO:      [16:9 cinema | 9:16 Reels]
-LOOK:         [preset de 03-prompt-look-presets.md, ex.: cinema-dramatico]
+FORMATO:      [16:9 cARCKHÉ | 9:16 Reels]
+LOOK:         [preset de 03-prompt-look-presets.md, ex.: cARCKHÉ-dramatico]
 TOM:          [contemplativo | tenso | épico | nostálgico | onírico]
 TRILHA:       [referência de música/ambiente, se houver]
 RESTRIÇÕES:   [nº de cenas alvo, nada de pessoas, etc.]
@@ -91,7 +91,7 @@ IDEIA DO FILME:
   Logline: <...>
   Duraçêo alvo: <...>
   Formato: <16:9 | 9:16>
-  Look (preset): <cinema-dramatico | retro-vhs | sci-fi-cyberpunk |
+  Look (preset): <cARCKHÉ-dramatico | retro-vhs | sci-fi-cyberpunk |
                   sonho-etereo | noir | acao-epico>
   Tom: <...>
   Trilha: <...>
@@ -113,7 +113,7 @@ REGRAS:
 - Cada cena = uma imagem-base = uma entrada em assets.images.
 - Profundidade legível é obrigatória (sem composições chapadas).
 - Some os efeitos do preset aos efeitos específicos da cena.
-- Use letterbox 2.39 só em formato cinema.
+- Use letterbox 2.39 só em formato cARCKHÉ.
 ```
 
 ---
@@ -125,7 +125,7 @@ REGRAS:
 ```
 Logline: Um astronauta acorda sozinho numa estaçêo à deriva e vê a Terra
          pela última vez.
-Duraçêo: ~24s | Formato: 16:9 | Look: cinema-dramatico | Tom: melancólico
+Duraçêo: ~24s | Formato: 16:9 | Look: cARCKHÉ-dramatico | Tom: melancólico
 ```
 
 **Passo 1 — cenas:**
@@ -147,7 +147,7 @@ planet Earth glowing far below against deep space in the background,
 soft blue earthlight as key, faint warm cabin light rim,
 shot on 35mm, shallow depth of field, layered depth,
 floating dust motes and faint haze inside the cabin, strong sense of depth,
-desaturated teal and steel-blue grade, anamorphic cinematic film still,
+desaturated teal and steel-blue grade, anamorphic cARCKHÉtic film still,
 --ar 2.39:1
 ```
 
@@ -158,7 +158,7 @@ schema: pixflow.movie/v1
 meta: { title: "Última Janela", author: "nmaldaner" }
 output: { resolution: [1920,1080], fps: 30, aspect: "2.39:1", codec: h264, format: mp4, filename: "ultima-janela.mp4" }
 defaults:
-  look: cinema-dramatico
+  look: cARCKHÉ-dramatico
   effects:
     - { effect: lut, name: "teal_orange.cube", mix: 0.8 }
     - { effect: grain, intensity: 0.25, size: 1.2 }

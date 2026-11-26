@@ -1,5 +1,5 @@
 // Monta trilha.wav: música (cama) + braam (riser→impacto) nos marcos + whoosh nas viradas.
-// Fontes baixadas via inemavox em assets/audio/{music,braam,whoosh}/video.mp3.
+// Fontes baixadas via ARCKHÉvox em assets/audio/{music,braam,whoosh}/video.mp3.
 // Perfis medidos: braam pico ~2.4s, whoosh pico ~2.3s.
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';

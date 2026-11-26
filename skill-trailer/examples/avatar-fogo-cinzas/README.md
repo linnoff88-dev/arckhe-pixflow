@@ -11,7 +11,7 @@ Exemplo completo da skill `pixflow-trailer`: de uma **decupagem** (78 shots) a u
 ## Como foi produzido (pipeline)
 ```bash
 node build.mjs                       # imagens + yaml + timeline
-# música/SFX baixados via inemavox (baixar_v1.py --quality audio) p/ assets/audio/{music,braam,whoosh}/
+# música/SFX baixados via ARCKHÉvox (baixar_v1.py --quality audio) p/ assets/audio/{music,braam,whoosh}/
 node gen-audio.mjs                   # -> trilha.wav
 node <skill-motor>/cli/pixflow-motion.mjs render avatar-full.movie.yaml avatar-fogo-cinzas-full.mp4
 node gen-narracao.mjs                # -> ...-narrado.mp4 (re-mux, sem re-render)
@@ -23,7 +23,7 @@ node gen-narracao.mjs                # -> ...-narrado.mp4 (re-mux, sem re-render
 - **Açêo = `handheld` dramatico**, durações curtas (0.8–1.2s); **mundo = `crossfade`** + `sonho-etereo`.
 - **Cartelas/seções** separadas por `dip_to_black`; **cortes secos** no resto (ritmo de trailer).
 - **Legendas de diálogo** embaixo/centro; **narraçêo nos vêos** entre elas.
-- **Disclaimer honesto** ("simulaçêo em fotos") + **CTA INEMA.CLUB** (âmbar) no fim.
+- **Disclaimer honesto** ("simulaçêo em fotos") + **CTA ARCKHÉ AI** (âmbar) no fim.
 
 ## Limites do motor que apareceram
 - 1 movimento por cena (combos "dolly out + tilt" → um primitivo composto).

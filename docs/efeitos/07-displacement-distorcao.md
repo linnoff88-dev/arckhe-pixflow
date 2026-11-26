@@ -204,7 +204,7 @@ composer.addPass(distortPass);
 
 ---
 
-## Parâmetros e dicas "look cinema"
+## Parâmetros e dicas "look cARCKHÉ"
 
 | Efeito | uStrength | uScale | uSpeed | Look |
 |---|---|---|---|---|

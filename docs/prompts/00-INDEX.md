@@ -96,7 +96,7 @@ Definiçêo completa do schema em `02-prompt-roteiro-de-movimento.md` §3.
 
 - **Idioma dos prompts de imagem:** inglês (modelos de difusêo respondem
   melhor). Explicações e specs em PT-BR.
-- **Aspect ratio padrêo de cinema:** `16:9` (2.39:1 com letterbox para look
+- **Aspect ratio padrêo de cARCKHÉ:** `16:9` (2.39:1 com letterbox para look
   anamórfico). Vertical `9:16` para Shorts/Reels.
 - **Resoluçêo-base da imagem:** gere no maior lado possível do flux2-klein e
   faça upscale antes do depth map — parallax revela bordas, entêo sobra de

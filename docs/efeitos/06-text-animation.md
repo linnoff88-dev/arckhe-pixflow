@@ -1,4 +1,4 @@
-# 06 — Animaçêo de Texto Cinematográfica
+# 06 — Animaçêo de Texto CARCKHÉtográfica
 
 > Família: Texto · Ferramenta: GSAP (web) / Three.js TextGeometry (3D) · Dificuldade: 2-4 · Versêo: ambos
 > Volta para o [[00-INDEX]]
@@ -18,7 +18,7 @@ Duas trilhas: **web/2D** com GSAP (a mais usada) e **3D** com Three.js `TextGeom
 O padrêo da indústria web. `SplitText` quebra o texto em `<span>` por linha/palavra/caractere; aí você anima cada um com `stagger`.
 
 ```html
-<h1 class="title">Cinema em Código</h1>
+<h1 class="title">CARCKHÉ em Código</h1>
 ```
 
 ```javascript
@@ -50,7 +50,7 @@ gsap.from(split.chars, {
 | `stagger` | 0.02–0.08 | Atraso entre elementos. Menor = mais "junto" |
 | `blur` | 6–20px | Suavidade da entrada. Alto = etéreo |
 | `yPercent` | 60–120 | Distância da subida |
-| `ease` | `power3.out`, `expo.out` | Curva. `out` = chega rápido e desacelera (cinema) |
+| `ease` | `power3.out`, `expo.out` | Curva. `out` = chega rápido e desacelera (cARCKHÉ) |
 
 ---
 
@@ -158,7 +158,7 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 new FontLoader().load('helvetiker_bold.typeface.json', (font) => {
-  const geo = new TextGeometry('CINEMA', {
+  const geo = new TextGeometry('CARCKHÉ', {
     font, size: 1, depth: 0.3,          // depth = extrusêo (era "height" em versões antigas)
     bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4,
     curveSegments: 12,
@@ -196,7 +196,7 @@ Para extrudar **por letra** com stagger, gere uma `TextGeometry` por caractere, 
 
 ---
 
-## Dicas "look cinema"
+## Dicas "look cARCKHÉ"
 
 - **Easing `out` / `expo`** sempre na entrada — chega rápido e assenta devagar. Linear mata o texto.
 - **Stagger pequeno + blur** = a entrada "premium" mais usada em abertura de filme. Nêo exagere o `yPercent`.

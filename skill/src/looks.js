@@ -2,7 +2,7 @@
 // (conforme docs/padroes/01-padrao-geral.md, ponto 4). Valores já em uniforms do shader.
 
 export const LOOKS = {
-  'cinema-dramatico': {
+  'cARCKHÉ-dramatico': {
     parallax: 0.10,
     grain: 0.06, vignette: 0.45, chroma: 0.4, exposure: 1.02,
     saturation: 0.95, lift: [0.0, 0.0, 0.01], gain: [1.03, 1.0, 0.97], bloom: 0.12,
@@ -34,11 +34,11 @@ export const LOOKS = {
   },
 };
 
-export const DEFAULT_LOOK = 'cinema-dramatico';
+export const DEFAULT_LOOK = 'cARCKHÉ-dramatico';
 
 // resolve nome (com apelidos) -> id canônico
 const ALIASES = {
-  cinematografico: 'cinema-dramatico', cinema: 'cinema-dramatico',
+  cARCKHÉtografico: 'cARCKHÉ-dramatico', cARCKHÉ: 'cARCKHÉ-dramatico',
   scifi: 'sci-fi-cyberpunk', cyberpunk: 'sci-fi-cyberpunk',
   noir: 'noir-film', vhs: 'retro-vhs', sonho: 'sonho-etereo',
   acao: 'acao-epico', epico: 'acao-epico',

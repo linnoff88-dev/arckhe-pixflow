@@ -167,7 +167,7 @@ Footage para blend **screen** deve ser filmado/exportado sobre **fundo preto**. 
 
 ---
 
-## Parâmetros e dicas "look cinema"
+## Parâmetros e dicas "look cARCKHÉ"
 
 | Param | Faixa | Efeito |
 |---|---|---|

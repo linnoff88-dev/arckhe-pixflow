@@ -205,7 +205,7 @@ frame();
 
 ## Passo 4 — Camera moves (a funçêo `applyCameraMove`)
 
-Cada "movimento de câmera" é só uma forma de animar `uOffset` e `uZoom` ao longo de `p` (0..1). Easing suave (smoothstep) é o que dá look cinema — nada de rampas lineares.
+Cada "movimento de câmera" é só uma forma de animar `uOffset` e `uZoom` ao longo de `p` (0..1). Easing suave (smoothstep) é o que dá look cARCKHÉ — nada de rampas lineares.
 
 ```javascript
 // easing: começa e termina devagar (ease-in-out)
@@ -265,14 +265,14 @@ function applyCameraMove(kind, p, u) {
 | `uParallax` | 0.03 – 0.12 | Força do 3D. Alto = mais imersivo, mais risco de rasgos de oclusêo |
 | `uFocus` | 0.4 – 0.7 | Plano que fica "parado". Aponte para o sujeito principal |
 | `uZoom` (delta) | 0.08 – 0.18 | Quanto de push-in ao longo da cena |
-| `DURATION` | 5 – 10 s | Mais lento = mais cinematográfico |
+| `DURATION` | 5 – 10 s | Mais lento = mais cARCKHÉtográfico |
 | Amplitude de `uOffset` | 0.02 – 0.10 | Quanto a câmera anda |
 
 ---
 
-## Dicas "look cinema"
+## Dicas "look cARCKHÉ"
 
-- **Movimento sutil ganha sempre.** Parallax exagerado parece videogame. Cinema é deriva lenta e quase imperceptível.
+- **Movimento sutil ganha sempre.** Parallax exagerado parece videogame. CARCKHÉ é deriva lenta e quase imperceptível.
 - **Easing ease-in-out obrigatório.** Nunca linear. `smoothstep` no começo e no fim de cada move.
 - **Combine push-in + orbit minúsculo** ao mesmo tempo para movimento orgânico (a câmera "respira").
 - **Limpe a silhueta do sujeito** (SAM2, abaixo) — é onde os rasgos de oclusêo mais aparecem e mais quebram a ilusêo.

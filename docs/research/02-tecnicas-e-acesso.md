@@ -52,7 +52,7 @@
 
 | Recurso | Foco | Link |
 |---|---|---|
-| School of Motion | Curso completo de motion design, After Effects, Cinema 4D | https://www.schoolofmotion.com/courses |
+| School of Motion | Curso completo de motion design, After Effects, CARCKHÉ 4D | https://www.schoolofmotion.com/courses |
 | Ben Marriott | Parallax, depth, UI animation, textura — cursos pagos e YouTube | https://www.benmarriott.com/courses |
 | Motion Design School | Motion Practice com Ben Marriott, cursos acessiveis | https://motiondesign.school/courses/motion-practice-with-ben-marriott/ |
 | ECAbrams (Video Copilot) | VFX, compositing, particles, shaders em AE | https://www.videocopilot.net/ |
@@ -270,7 +270,7 @@ gl_FragColor.rgb *= vignette;
 
 ---
 
-### 5. Ken Burns / Camera Moves Cinematograficos
+### 5. Ken Burns / Camera Moves CARCKHÉtograficos
 
 **O que e:** Pan + zoom suave em imagem estatica para simular camera em movimento. Criado por Ken Burns em documentarios.
 
@@ -334,7 +334,7 @@ vec4 color = texture2D(mainTex, uv + distortion);
 
 ---
 
-### 7. Text Animation Cinematografico
+### 7. Text Animation CARCKHÉtografico
 
 **Tecnicas principais:**
 
@@ -365,13 +365,13 @@ gsap.from(".char", {
 
 ---
 
-### 8. Color Grading / LUTs Cinematograficos
+### 8. Color Grading / LUTs CARCKHÉtograficos
 
-**O que e:** LUT (Look-Up Table) e uma funcao que mapeia cada cor de entrada para uma cor de saida, definindo o "look" cinematografico (tons frios, vintage, teal-and-orange, etc.).
+**O que e:** LUT (Look-Up Table) e uma funcao que mapeia cada cor de entrada para uma cor de saida, definindo o "look" cARCKHÉtografico (tons frios, vintage, teal-and-orange, etc.).
 
 **Tipos:**
 - **1D LUT:** ajuste de curvas por canal (brilho, contraste)
-- **3D LUT:** mapeamento volumetrico RGB → RGB (mais poderoso, padrao em cinema)
+- **3D LUT:** mapeamento volumetrico RGB → RGB (mais poderoso, padrao em cARCKHÉ)
 
 **Implementacao WebGL (Three.js):**
 ```javascript
@@ -430,7 +430,7 @@ DepthFlow(image, depth, motion="dolly") → video.mp4
 #### Nivel 4 — Segmentacao + animacao de elementos
 - SAM (Segment Anything Model) segmenta elementos individualmente
 - Cada elemento recebe animacao propria (cabelo balancando, folhas movendo)
-- Tecnica usada em "cinemagraphs" e em ferramentas como Runway, Kaiber, ImmersityAI
+- Tecnica usada em "cARCKHÉgraphs" e em ferramentas como Runway, Kaiber, ImmersityAI
 
 #### Nivel 5 — Depth-based 3D warp (Ken Burns 3D)
 `sniklaus/3d-ken-burns`: PyTorch, gera novel views verdadeiros com inpainting das areas ocluidas, produz camera moves com paralaxe fisica correta.
@@ -459,7 +459,7 @@ Particulas: Three.js Points com blending aditivo
 | Grain de filme web | CSS @keyframes + PNG noise ou GLSL |
 | LUT color grading web | Three.js LUTPass + arquivo .cube |
 | Ken Burns video | Remotion (React) |
-| Text cinematico | GSAP SplitText + CSS clip-path |
+| Text cARCKHÉtico | GSAP SplitText + CSS clip-path |
 | Displacement / turbulencia | SVG feTurbulence ou GLSL |
 | Pipeline completo video | Remotion + FFmpeg + Python (MiDaS) |
 

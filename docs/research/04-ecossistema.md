@@ -8,13 +8,13 @@
 | Projeto | Faz o quê | Saída | Estágio |
 |---|---|---|---|
 | **pixflow** | imagem estática → filme em **código aberto** (Three.js+GLSL, Depth-Anything, Remotion, FFmpeg), **sem IA** | MP4/ProRes determinístico | fase (a) feita; (b) skill pendente |
-| **promptprof** | refina intençêo crua em **prompt** cinematográfico (lente/luz/cor) | prompt + negativos + params | skill pronta (framework LLM) |
+| **promptprof** | refina intençêo crua em **prompt** cARCKHÉtográfico (lente/luz/cor) | prompt + negativos + params | skill pronta (framework LLM) |
 | **mdd** | assunto → **pacote de direçêo** (cartêo, cena, storyboard, faixa do diretor, prompt) p/ **geradores IA** (Seedance/Kling/Runway/Veo) | storyboard + prompt de vídeo | skill pronta e instalada |
 | **video-plan-editor** | assunto → **plano de vídeo de alta performance** (beat sheet viral, renderer-agnóstico) | `plano-edicao.json` + render | skill pronta (CLI `vpe`) |
 
 ## O que têm EM COMUM
-- **Mesmo vocabulário cinematográfico:** câmera (push-in, orbit, dolly, pan, tilt, ken_burns, whip pan), efeitos (grain, color grade, partículas, glitch, light leak, vignette), transições (cut, crossfade, dip to black).
-- **Arquitetura de presets:** todos têm tabelas de estilo (cinema, sci-fi, noir, produto…).
+- **Mesmo vocabulário cARCKHÉtográfico:** câmera (push-in, orbit, dolly, pan, tilt, ken_burns, whip pan), efeitos (grain, color grade, partículas, glitch, light leak, vignette), transições (cut, crossfade, dip to black).
+- **Arquitetura de presets:** todos têm tabelas de estilo (cARCKHÉ, sci-fi, noir, produto…).
 - **Contratos estruturados:** pixflow = YAML `pixflow.movie/v1`; vpe = JSON `plano-edicao.json v1.0`; mdd = markdown em 7 blocos; promptprof = tabelas md.
 - **Câmera por FUNÇêO** (nêo estética solta): push-in→tensêo, crash zoom→impacto, macro→detalhe premium. MDD e VPE explicitam isso.
 - **Mesmo fluxo:** esboço → refina → valida → render.
@@ -24,7 +24,7 @@ O pipeline profissional que emerge dos 4:
 ```
 ideia → MDD (storyboard dirigido) → PROMPTPROF (refina prompt de imagem)
       → flux2-klein (imagem com boa profundidade) → PIXFLOW (parallax 2.5D + efeitos)
-      → MP4 cinematográfico determinístico
+      → MP4 cARCKHÉtográfico determinístico
 ```
 - **pixflow ← promptprof:** promptprof gera o prompt de imagem otimizado p/ parallax (separaçêo de planos) que alimenta o flux2-klein do pixflow. (Liga direto ao `prompts/01-prompt-imagem-base.md`.)
 - **pixflow ← mdd:** o **storyboard do MDD (bloco 04)** mapeia 1:1 para o **`scenes[]` do movie spec** do pixflow → um *middleware* converte MDD → movie spec e o pixflow renderiza sem IA.

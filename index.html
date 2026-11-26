@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<!-- Landing + guia do PixFlow. Padrao projetos-landing-guia (INEMA). Self-contained. -->
+<!-- Landing + guia do PixFlow. Padrao projetos-landing-guia (ARCKHÉ). Self-contained. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>PixFlow — imagem estática vira filme cinematográfico (sem IA de vídeo)</title>
-<meta content="Recria a qualidade do pixflow.net em código aberto: transforma imagens estáticas em vídeos cinematográficos (parallax 2.5D, grain, color grade, vinheta, bloom, câmera, transições) de forma determinística — sem geradores de vídeo por IA. Skill pixflow-motion: movie spec YAML → Depth-Anything → WebGL/GLSL → Remotion → FFmpeg → MP4." name="description"/>
+<title>PixFlow — imagem estática vira filme cARCKHÉtográfico (sem IA de vídeo)</title>
+<meta content="Recria a qualidade do pixflow.net em código aberto: transforma imagens estáticas em vídeos cARCKHÉtográficos (parallax 2.5D, grain, color grade, vinheta, bloom, câmera, transições) de forma determinística — sem geradores de vídeo por IA. Skill pixflow-motion: movie spec YAML → Depth-Anything → WebGL/GLSL → Remotion → FFmpeg → MP4." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -38,8 +38,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
   nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
@@ -89,12 +89,12 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 </style>
-<link href="https://inematds.github.io/pixflow/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/pixflow/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/pixflow/es/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">🪄</span> PixFlow</a>
 <span class="sep">|</span>
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <div class="links">
 <a class="sec" href="#oque">O que é</a>
 <a class="sec" href="#fluxo">Como funciona</a>
@@ -102,7 +102,7 @@
 <a class="sec" href="#exemplos">Looks &amp; limites</a>
 <a class="sec" href="#roadmap">Roadmap</a>
 <button aria-label="Alternar tema" class="tgl" id="themeToggle" title="Alternar tema">🌙</button>
-<a class="btn" href="https://github.com/inematds/pixflow" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/pixflow" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -110,11 +110,11 @@
 <div class="wrap">
 <div>
 <span class="chip">Skill Claude Code · render em código aberto</span>
-<h1>Imagem estática vira <span class="amb">filme cinematográfico</span> — sem IA de vídeo</h1>
+<h1>Imagem estática vira <span class="amb">filme cARCKHÉtográfico</span> — sem IA de vídeo</h1>
 <p class="lead">PixFlow recria a qualidade de efeitos do pixflow.net em código aberto: parallax 2.5D real, grain, color grade, vinheta, aberraçêo cromática, bloom, movimentos de câmera e transições. Todo o movimento é construído programaticamente — render <strong>determinístico</strong>, sem Runway, Kling ou Sora.</p>
 <div class="cta">
 <a class="btn" href="#guia">Começar o guia</a>
-<a class="btn ghost" href="https://github.com/inematds/pixflow" rel="noopener" target="_blank">Ver no GitHub</a>
+<a class="btn ghost" href="https://github.com/linnoff88-dev/pixflow" rel="noopener" target="_blank">Ver no GitHub</a>
 </div>
 </div>
 <figure><pre><span class="c"># o pipeline (skill pixflow-motion)</span>
@@ -135,7 +135,7 @@ movie spec (YAML)
 <p class="sub">Geradores de vídeo por IA inventam pixels (e erros). O PixFlow faz o oposto: parte da sua imagem e a move com profundidade real, de forma reproduzível. v1: imagem → filme. v2: o mesmo motor aceita vídeo no lugar da foto.</p>
 <div class="grid g3">
 <div class="card"><h3>🌌 Parallax 2.5D real</h3><p>Gera o depth map de cada imagem (Depth-Anything-V2, via transformers.js, sem torch) e separa as camadas com profundidade.</p></div>
-<div class="card"><h3>🎨 Look cinematográfico</h3><p>Color grade, grêo, vinheta, aberraçêo cromática e bloom — 6 looks prontos donos das intensidades.</p></div>
+<div class="card"><h3>🎨 Look cARCKHÉtográfico</h3><p>Color grade, grêo, vinheta, aberraçêo cromática e bloom — 6 looks prontos donos das intensidades.</p></div>
 <div class="card"><h3>⚙️ Determinístico e local</h3><p>WebGL/GLSL → Remotion → FFmpeg → MP4. Mesma entrada, mesmo vídeo. Sem chave de API.</p></div>
 </div>
 </div></section>
@@ -179,7 +179,7 @@ movie spec (YAML)
 <div class="step"><div class="b">3</div><div>
 <h3>Escreva o movie spec (YAML)</h3>
 <p>Cenas com imagem, <code>look</code>, <code>camera</code>, duraçêo, transiçêo e <code>caption</code> (kicker/título/corpo).</p>
-<pre><span class="c"># scene: { image, look: cinema-dramatico, camera: push_in, dur: 4 }</span></pre>
+<pre><span class="c"># scene: { image, look: cARCKHÉ-dramatico, camera: push_in, dur: 4 }</span></pre>
 </div></div>
 <div class="step"><div class="b">4</div><div>
 <h3>Renderize o MP4</h3>
@@ -195,7 +195,7 @@ movie spec (YAML)
 <div class="card">
 <h3>🎨 Looks &amp; câmeras</h3>
 <pre><span class="c"># 6 looks</span>
-cinema-dramatico · sci-fi-cyberpunk · noir-film
+cARCKHÉ-dramatico · sci-fi-cyberpunk · noir-film
 retro-vhs · sonho-etereo · acao-epico
 
 <span class="c"># 9 câmeras</span>
@@ -211,14 +211,14 @@ orbit · float · handheld · static</pre>
 <span class="amb">❌</span> nêo gera as imagens (você traz)
 <span class="amb">❌</span> nêo escreve o roteiro/spec
 <span class="amb">❌</span> nêo tem narraçêo/TTS</pre>
-<p style="margin-top:10px">Tudo que vem <em>antes</em> (ideia → roteiro → imagens → narraçêo) é o que o <a href="https://inematds.github.io/skill-videoprodutor/">videoprodutor</a> orquestra.</p>
+<p style="margin-top:10px">Tudo que vem <em>antes</em> (ideia → roteiro → imagens → narraçêo) é o que o <a href="https://linnoff88-dev.github.io/arckhe-/">videoprodutor</a> orquestra.</p>
 </div>
 </div>
 </div></section>
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap · ecossistema</span>
 <h2>MVP funcional, e o que vem</h2>
-<p class="sub">PixFlow é a peça de <strong>render em código aberto</strong>. Complementa <a href="https://inematds.github.io/mdd/">mdd</a> (direçêo), <a href="https://inematds.github.io/skill-video-plan-editor/">video-plan-editor</a> (estratégia/beat sheet) e promptprof (refino de prompt).</p>
+<p class="sub">PixFlow é a peça de <strong>render em código aberto</strong>. Complementa <a href="https://linnoff88-dev.github.io/arckhe-/">mdd</a> (direçêo), <a href="https://linnoff88-dev.github.io/arckhe-/">video-plan-editor</a> (estratégia/beat sheet) e promptprof (refino de prompt).</p>
 <div class="phase"><div class="tag">✅ MVP</div><div class="d"><strong>Render ponta a ponta</strong><span>Depth + parallax 2.5D + 6 looks + 9 câmeras + 3 transições + legenda + áudio → MP4 determinístico.</span></div></div>
 <div class="phase"><div class="tag">⏳ Efeitos</div><div class="d"><strong>Transições GLSL + overlays</strong><span>Glitch, whip, zoom-blur, partículas e light leaks em overlay.</span></div></div>
 <div class="phase"><div class="tag">⏳ Cor</div><div class="d"><strong>LUT <code>.cube</code> + beat-sync</strong><span>Color grade por LUT e sincronia de cortes com a trilha.</span></div></div>
@@ -228,8 +228,8 @@ orbit · float · handheld · static</pre>
 <div class="wrap">
 <div class="pill">Remotion</div><div class="pill">WebGL / GLSL</div><div class="pill">Depth-Anything-V2</div><div class="pill">FFmpeg</div>
 <p style="margin-top:18px">PixFlow ·
-      <a href="https://github.com/inematds/pixflow">github.com/inematds/pixflow</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/pixflow">github.com/linnoff88-dev/pixflow</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>

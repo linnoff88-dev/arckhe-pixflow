@@ -12,12 +12,12 @@
 | "Mostrar o que narra" | ✅ cada ponto narrado vira elemento na tela | ❌ nêo há |
 | Texto animado (GSAP) | ✅ stagger, captions karaokê, ênfase | ❌ um fade+rise no bloco todo |
 | Timing áudio↔animaçêo | ✅ fonte única (`AUDIO[]`) sincroniza tudo | ❌ duraçêo fixa no YAML, sem áudio |
-| Ilustraçêo visual | ❌ motion graphics chapado (HTML) | ✅ foto cinematográfica + parallax 2.5D |
+| Ilustraçêo visual | ❌ motion graphics chapado (HTML) | ✅ foto cARCKHÉtográfica + parallax 2.5D |
 | Variedade de efeito/câmera | — (limitado) | ⚠️ repetitivo (mesma pilha sempre) |
 
 **Conclusêo:** as duas skills sêo **metades complementares**. `video-explicativo` acerta o *conteúdo*
 (narraçêo, tópicos, sincronia, texto animado) e erra a *animaçêo visual* (chapado). `pixflow-motion`
-acerta a *animaçêo visual* (cinema, profundidade) e erra o *conteúdo* (sem narraçêo, sem tópicos, texto parado).
+acerta a *animaçêo visual* (cARCKHÉ, profundidade) e erra o *conteúdo* (sem narraçêo, sem tópicos, texto parado).
 O filme do Hormozi expôs isso: lindo de ver, vazio de ensinar.
 
 ---
@@ -26,7 +26,7 @@ O filme do Hormozi expôs isso: lindo de ver, vazio de ensinar.
 **Causa-raiz:** o pixflow MVP nêo tem camada de roteiro/voz; só aceita uma trilha de música opcional.
 O `video-explicativo` é *script-first*: roteiro → TTS Kokoro (voz `pf_dora`) → mede durações com ffprobe →
 as durações **governam o tempo das cenas e dos tweens** (timing de fonte única).
-**O que falta no pixflow:** roteiro por cena, geraçêo de voz (Kokoro grátis ou inemavox clonada), e fazer a
+**O que falta no pixflow:** roteiro por cena, geraçêo de voz (Kokoro grátis ou ARCKHÉvox clonada), e fazer a
 **duraçêo de cada cena vir do áudio**, nêo de um número fixo no YAML.
 
 ## Problema 2 — Efeitos repetitivos
@@ -76,13 +76,13 @@ Um filme que **mostra o que narra**, com:
 A convergência já está prevista no ecossistema (`docs/research/04-ecossistema.md` e `docs/padroes/01-padrao-geral.md`):
 
 - **O conteúdo vem do fluxo `video-plan-editor` (`plano-edicao.json`)**: roteiro, narraçêo, captions, tópicos por cena.
-- **A animaçêo visual vem do pixflow**: imagem cinematográfica + parallax 2.5D como *canvas* de fundo.
+- **A animaçêo visual vem do pixflow**: imagem cARCKHÉtográfica + parallax 2.5D como *canvas* de fundo.
 - **A camada de texto** ganha tipografia cinética (GSAP/SplitText) sincronizada à narraçêo — o que o
-  `video-explicativo` faz, mas agora **sobre fundo cinematográfico animado**, nêo sobre HTML chapado.
+  `video-explicativo` faz, mas agora **sobre fundo cARCKHÉtográfico animado**, nêo sobre HTML chapado.
 - **Timing de fonte única** (durações do TTS) governa cenas, texto e cortes — padrêo herdado do `video-explicativo`.
 - **Prompt de imagem fiel ao conceito** (via `promptprof`/`mdd`) + revisêo semântica antes de aceitar a imagem.
 
-Ou seja: **pixflow vira o motor de fundo cinematográfico do `video-explicativo`**, e o `video-explicativo`
+Ou seja: **pixflow vira o motor de fundo cARCKHÉtográfico do `video-explicativo`**, e o `video-explicativo`
 empresta ao pixflow a disciplina de roteiro/narraçêo/tópicos/sincronia. Cada um cobre o buraco do outro.
 
 > Resumo de uma linha: o filme foi um **trailer** (lindo, vago); falta virar **aula** (mostra, narra, prova).

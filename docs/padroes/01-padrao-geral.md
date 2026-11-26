@@ -53,10 +53,10 @@ sêo apelidos que o próprio preset resolve em número:
 
 ```json
 {
-  "id": "cinema-dramatico",
-  "aliases": ["cinematografico", "cinema_dramatico"],
+  "id": "cARCKHÉ-dramatico",
+  "aliases": ["cARCKHÉtografico", "cARCKHÉ_dramatico"],
   "market": {
-    "lut_cube": "luts/cinema_warm.cube",
+    "lut_cube": "luts/cARCKHÉ_warm.cube",
     "asc_cdl": { "slope": [1.02,1.0,0.98], "offset": [0,0,0.01], "power": [0.95,1.0,1.05], "sat": 0.9 }
   },
   "camera": { "default_move": "push_in", "lens": "50mm" },
@@ -72,7 +72,7 @@ sêo apelidos que o próprio preset resolve em número:
 
 - `intensity_aliases` é um **multiplicador por estilo**: mdd diz "glitch sutil" → o preset multiplica sua própria base de glitch por 0.5. Cada estilo decide o que "sutil" significa nele.
 - **Conflito de nome "noir" resolvido por `aliases` + ids distintos:** `noir-film` (clássico, grain+pretos esmagados) vs `noir-neon` (cyberpunk). Ninguém usa "noir" solto; usa o id. Os apelidos antigos de cada projeto mapeiam para o id certo.
-- Todas as ferramentas leem `presets.v1.json` por **referência** (`preset: "cinema-dramatico@v1"`), nunca hardcode.
+- Todas as ferramentas leem `presets.v1.json` por **referência** (`preset: "cARCKHÉ-dramatico@v1"`), nunca hardcode.
 
 ---
 

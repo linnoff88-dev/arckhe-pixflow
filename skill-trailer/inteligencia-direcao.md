@@ -82,7 +82,7 @@ Cada eixo da descriçêo controla um parâmetro. **Combine os três:**
 | maravilha, belo, sereno, sonho | `sonho-etereo` |
 | subaquático, tecnológico, espaço, frio | `sci-fi-cyberpunk` |
 | açêo, batalha, fogo, destruiçêo, épico | `acao-epico` |
-| emoçêo, rosto, íntimo, dramático | `cinema-dramatico` |
+| emoçêo, rosto, íntimo, dramático | `cARCKHÉ-dramatico` |
 | texto/preto, cartela sóbria | `noir-film` |
 | flashback, etéreo suave | `sonho-etereo` |
 
@@ -131,7 +131,7 @@ FLASH branco                        → kind white, static, ~0.15s, cut
 
 - **Diálogo** → `caption: { body, position:'bottom', align:'center', accent:'#f2efe6' }`.
 - **Título de filme** → `{ kicker, title, position:'center', align:'center', accent:'#ff6a1a' }` (laranja fogo).
-- **CTA de marca (INEMA)** → `accent:'#ffb347'` (âmbar), `kicker:'assista mais em'`, `title:'INEMA.CLUB'`.
+- **CTA de marca (ARCKHÉ)** → `accent:'#ffb347'` (âmbar), `kicker:'assista mais em'`, `title:'ARCKHÉ AI'`.
 - **Disclaimer honesto** (recriaçêo) → cartela `noir-film`, ex.: kicker "simulaçêo em fotos do" + title "TRAILER X".
 
 ---

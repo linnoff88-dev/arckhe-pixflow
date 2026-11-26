@@ -80,4 +80,4 @@
 - **Movimento por tipo:** wide → dolly out/crane up/tracking; médio → dolly in/out, tracking, handheld; close → push-in (emoçêo); extreme → push-in sutil.
 - **Duraçêo:** açêo 0.5–1.5s; mundo/emoçêo 2–4s; fala/impacto 3–5s (lenta); logo 4–8s; média ~2s.
 - **Ordem:** teaser → mundo → personagens → apostas/destruiçêo → clímax → declaraçêo → título/créditos.
-- **Estilo geral:** "cinematic, vibrant, bioluminescent, epic fantasy, high detail, film grain, depth layers".
+- **Estilo geral:** "cARCKHÉtic, vibrant, bioluminescent, epic fantasy, high detail, film grain, depth layers".

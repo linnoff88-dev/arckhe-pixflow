@@ -75,7 +75,7 @@ Tipos de efeito visual entregues (exemplos reais vistos na grade):
 | Luminous Light Leak Transitions / Real Light Leaks | Light leaks, vazamento de luz | Pre-rendered |
 | Animated Simple Logo Reveals | Revelaçêo de logo | AE / Pr |
 | Animated Film End Credits V.1/V.2 | Créditos finais de filme | AE / Pr |
-| Music Video / Dramatic Movie / Chrome Title Templates | Títulos cinematográficos | AE / Pr / DaVinci |
+| Music Video / Dramatic Movie / Chrome Title Templates | Títulos cARCKHÉtográficos | AE / Pr / DaVinci |
 | TypeToon Animated Title Templates | Tipografia 3D cartoon animada | AE / Pr |
 | Text Distortion Effects / Glitch Titles | Glitch / distorçêo de texto | AE / Pr |
 | Sci-fi Spaceship HUD / Car Cluster HUD / REDUX Sci-Fi HUD | Interfaces HUD sci-fi | AE / Pr / Pre-rendered |
@@ -113,8 +113,8 @@ Tipos de efeito visual entregues (exemplos reais vistos na grade):
 - Mais de **1.000 LUTs 3D** para color grading, compatíveis com "todos os
   softwares de ediçêo".
 - Filtros: **Temperatura** (Warm, Neutral, Cool) e **Estilos** (Social, Black &
-  White, Vintage, Creative, Landscape, Cinematic).
-- Coleções vistas: Atmospheric/Special/Vintage/Cinematic Wedding LUTs, Colorify
+  White, Vintage, Creative, Landscape, CARCKHÉtic).
+- Coleções vistas: Atmospheric/Special/Vintage/CARCKHÉtic Wedding LUTs, Colorify
   Generic Log (Rec.709 e Log).
 - Preço de destaque: **"Unbeatable price — Only $14.99"** (entra no plano Pro).
 
@@ -126,8 +126,8 @@ Tipos de efeito visual entregues (exemplos reais vistos na grade):
   ajustável (~4s, com máx.), "Prompt Influence" (Low↔High), consumo por
   créditos (ex.: 2000 créditos no painel demo).
 - **Biblioteca de SFX** pronta, navegável por categorias:
-  Transitions (whooshes cinematográficos, glitch, punches, risers, sweeps,
-  whip, zoom), UI & Notifications, Intro & Outro, Cinematic (impacts, explosões,
+  Transitions (whooshes cARCKHÉtográficos, glitch, punches, risers, sweeps,
+  whip, zoom), UI & Notifications, Intro & Outro, CARCKHÉtic (impacts, explosões,
   weapons, tension swells), Sci-fi & Glitches (lasers, hologram, data corrupt),
   Game (arcade, coin, level up, power up), Object/Foley, Environment (cafe,
   street, mall, office), Nature & Weather (rain, thunder, wind, ocean, birds).
@@ -139,7 +139,7 @@ Tipos de efeito visual entregues (exemplos reais vistos na grade):
 - Produto chamado **AI VibeFX Templates**: aplica estilos/efeitos gerados por
   IA sobre vídeo. Custo alto em créditos (160 créditos por template).
 - Estilos/efeitos listados: Explosion, Pencil Sketch, Anime Street Style, HUD
-  Detection Frame, Subject Tracking Frame, Data Glitch Overlay, Neon Cinematic,
+  Detection Frame, Subject Tracking Frame, Data Glitch Overlay, Neon CARCKHÉtic,
   American Cartoon, Digital Aura, Graffiti Sketch, Kawaii Pop, Wiggle, Arc
   Right, Bullet Time, Earth Out, Eyes In.
 
@@ -204,8 +204,8 @@ PX-VHS/PX-CRT). Licença de plugin instala em até **5 sistemas**.
 
 - **Retrô / vintage / analógico:** VHS, CRT, film emulation (Kodak/Fuji), light
   leaks, retro 90s, grêo de filme. (Forte presença.)
-- **Cinematográfico:** títulos de filme, créditos finais, letterbox, color
-  grading cinematic, movie posters.
+- **CARCKHÉtográfico:** títulos de filme, créditos finais, letterbox, color
+  grading cARCKHÉtic, movie posters.
 - **Sci-fi / cyberpunk / HUD / tech:** interfaces HUD, holograma, data glitch,
   spaceship/car cluster UI, neon.
 - **Glitch / distorçêo digital:** PX-Glitch, text distortion, data corrupt SFX.

@@ -13,7 +13,7 @@ mkdirSync(ASSETS, { recursive: true });
 const NOIMG = process.argv.includes('--no-img');
 
 const PROJECT = 'dragao-trailer';
-const STYLE = 'cinematic, hyperrealistic epic fantasy, vibrant colors, high detail, dramatic volumetric lighting, ' +
+const STYLE = 'cARCKHÉtic, hyperrealistic epic fantasy, vibrant colors, high detail, dramatic volumetric lighting, ' +
   'film grain, shallow depth of field, clear separation between foreground / midground / deep background for parallax';
 // personagens consistentes
 const VEN = 'a young intelligent dragon wearing round spectacles glasses, teal and emerald scales, expressive curious eyes, scholarly not a warrior';
@@ -29,19 +29,19 @@ const SHOTS = [
   { id: 's00', kind: 'black', cam: C('push_in', { intensity: 0.4 }), look: 'noir-film', dur: 2.6, cap: { kicker: 'trailer simulado com imagens', title: 'A CHAMA DO SABER', position: 'center', align: 'center', accent: '#ffb347' }, tout: { type: 'dip_to_black', duration: 0.4 } },
   // TEASER (rápido)
   { id: 's01', prompt: `wide aerial establishing of ${KING}, dawn, vast scale`, cam: C('aerial', { intensity: 1.0, amplitude: 'dramatico' }), look: 'sonho-etereo', dur: 1.0, tout: { type: 'cut' } },
-  { id: 's02', prompt: `extreme close-up of ${VEN}, eyes behind round glasses catching light, curious`, cam: C('crash_zoom', { intensity: 1.0 }), look: 'cinema-dramatico', dur: 0.7, tout: { type: 'cut' } },
+  { id: 's02', prompt: `extreme close-up of ${VEN}, eyes behind round glasses catching light, curious`, cam: C('crash_zoom', { intensity: 1.0 }), look: 'cARCKHÉ-dramatico', dur: 0.7, tout: { type: 'cut' } },
   { id: 's03', prompt: `${MOR} roaring, breathing ember fire toward camera, dark smoke`, cam: C('crash_zoom', { intensity: 1.1 }), look: 'acao-epico', dur: 0.7, tout: { type: 'cut' } },
-  { id: 's04', prompt: 'interior of a vast magical library, towering shelves, glowing floating scrolls, a small dragon reading', cam: C('push_in', { intensity: 0.8 }), look: 'cinema-dramatico', dur: 1.0, tout: { type: 'cut' } },
+  { id: 's04', prompt: 'interior of a vast magical library, towering shelves, glowing floating scrolls, a small dragon reading', cam: C('push_in', { intensity: 0.8 }), look: 'cARCKHÉ-dramatico', dur: 1.0, tout: { type: 'cut' } },
   { id: 's05', kind: 'ember', cam: C('push_in', { intensity: 0.5 }), look: 'acao-epico', dur: 2.3, cap: TITLE('A CHAMA DO SABER', 'Trailer Oficial'), tout: { type: 'dip_to_black', duration: 0.4 } },
   { id: 's06', kind: 'black', cam: C('static', { breath: 0 }), look: 'noir-film', dur: 0.5, tout: { type: 'cut' } },
 
   // MUNDO / MARAVILHA
   { id: 's07', prompt: `wide aerial of ${KING}, crystal towers, waterfalls of light, dragons gliding, golden hour`, cam: C('aerial', { intensity: 1.1, amplitude: 'dramatico', easing: 'ease_out' }), look: 'sonho-etereo', dur: 3.5, tout: { type: 'crossfade', duration: 0.6 } },
-  { id: 's08', prompt: `${VEN} perched reading a giant glowing book, warm library light, dust motes`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 3.0, tout: { type: 'crossfade', duration: 0.6 } },
+  { id: 's08', prompt: `${VEN} perched reading a giant glowing book, warm library light, dust motes`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 3.0, tout: { type: 'crossfade', duration: 0.6 } },
   { id: 's09', prompt: 'the Grand Library of a dragon kingdom, colossal shelves spiraling upward, glowing scrolls, majestic', cam: C('crane', { intensity: 1.1 }), look: 'sonho-etereo', dur: 2.5, tout: { type: 'cut' } },
-  { id: 's10', prompt: 'extreme close-up of an ancient prophecy scroll with glowing runes igniting one by one', cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 2.5, tout: { type: 'cut' } },
+  { id: 's10', prompt: 'extreme close-up of an ancient prophecy scroll with glowing runes igniting one by one', cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 2.5, tout: { type: 'cut' } },
   { id: 's11', prompt: 'a council of many colorful peaceful dragons gathered in a crystal hall, solemn', cam: C('dolly', { direction: 'right', intensity: 1.0 }), look: 'sonho-etereo', dur: 2.5, tout: { type: 'crossfade', duration: 0.5 } },
-  { id: 's12', prompt: `${VEN} adjusting his round glasses with a claw, a small determined smile, soft light`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 2.2, cap: CAP('O saber é a nossa última chama.'), tout: { type: 'cut' } },
+  { id: 's12', prompt: `${VEN} adjusting his round glasses with a claw, a small determined smile, soft light`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 2.2, cap: CAP('O saber é a nossa última chama.'), tout: { type: 'cut' } },
   { id: 's13', kind: 'black', cam: C('push_in', { intensity: 0.4 }), look: 'noir-film', dur: 1.8, cap: TITLE('UMA FÁBULA DE DRAGÕES', '', '#cfd6df'), tout: { type: 'dip_to_black', duration: 0.4 } },
 
   // AMEAÇA / INVASÃO
@@ -50,15 +50,15 @@ const SHOTS = [
   { id: 's16', prompt: `${MOR} landing on a crystal tower, wings spread, embers raining, imposing`, cam: C('crane', { intensity: 1.2, amplitude: 'dramatico' }), look: 'acao-epico', dur: 2.2, tout: { type: 'dip_to_black', duration: 0.4 } },
   { id: 's17', prompt: 'the great library in flames, books and scrolls burning, swirling embers, tragic', cam: C('handheld', { intensity: 1.2 }), look: 'acao-epico', dur: 1.2, tout: { type: 'cut' } },
   { id: 's18', prompt: 'colorful dragons fleeing in panic across a smoke-filled sky, chaos', cam: C('handheld', { intensity: 1.3, amplitude: 'dramatico' }), look: 'acao-epico', dur: 1.0, tout: { type: 'cut' } },
-  { id: 's19', prompt: `close-up of ${VEN} shocked, fire reflected in his round glasses`, cam: C('push_in', { intensity: 1.0 }), look: 'cinema-dramatico', dur: 2.0, cap: CAP('Eles vieram pela Grande Biblioteca.'), tout: { type: 'cut' } },
+  { id: 's19', prompt: `close-up of ${VEN} shocked, fire reflected in his round glasses`, cam: C('push_in', { intensity: 1.0 }), look: 'cARCKHÉ-dramatico', dur: 2.0, cap: CAP('Eles vieram pela Grande Biblioteca.'), tout: { type: 'cut' } },
   { id: 's20', prompt: `close-up of ${MOR} snarling, molten-red eyes glowing, ash drifting`, cam: C('static', { breath: 0.6 }), look: 'acao-epico', dur: 1.2, tout: { type: 'cut' } },
-  { id: 's21', prompt: 'a tiny dragon hatchling crying amid falling ash and rubble, vulnerable', cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 1.5, tout: { type: 'cut' } },
+  { id: 's21', prompt: 'a tiny dragon hatchling crying amid falling ash and rubble, vulnerable', cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 1.5, tout: { type: 'cut' } },
 
   // NÚCLEO EMOCIONAL / DECISÃO
-  { id: 's22', prompt: `${VEN} alone in the ruined smoldering library, clutching a glowing prophecy scroll`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 2.5, tout: { type: 'crossfade', duration: 0.5 } },
-  { id: 's23', prompt: `close-up of ${VEN}, eyes widening behind glasses as runes ignite, realization`, cam: C('push_in', { intensity: 0.8 }), look: 'cinema-dramatico', dur: 2.0, cap: CAP('Há um modo de vencê-los.'), tout: { type: 'cut' } },
-  { id: 's24', prompt: 'a wise old elder dragon with long whiskers speaking gravely, dim crystal light', cam: C('static', { breath: 0.6 }), look: 'cinema-dramatico', dur: 2.0, cap: CAP('Você não tem garras para isso, Vendric.'), tout: { type: 'cut' } },
-  { id: 's25', prompt: `close-up of ${VEN} replying, resolute, glasses gleaming with firelight`, cam: C('push_in', { intensity: 0.8 }), look: 'cinema-dramatico', dur: 2.0, cap: CAP('Mas tenho a mente.'), tout: { type: 'cut' } },
+  { id: 's22', prompt: `${VEN} alone in the ruined smoldering library, clutching a glowing prophecy scroll`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 2.5, tout: { type: 'crossfade', duration: 0.5 } },
+  { id: 's23', prompt: `close-up of ${VEN}, eyes widening behind glasses as runes ignite, realization`, cam: C('push_in', { intensity: 0.8 }), look: 'cARCKHÉ-dramatico', dur: 2.0, cap: CAP('Há um modo de vencê-los.'), tout: { type: 'cut' } },
+  { id: 's24', prompt: 'a wise old elder dragon with long whiskers speaking gravely, dim crystal light', cam: C('static', { breath: 0.6 }), look: 'cARCKHÉ-dramatico', dur: 2.0, cap: CAP('Você não tem garras para isso, Vendric.'), tout: { type: 'cut' } },
+  { id: 's25', prompt: `close-up of ${VEN} replying, resolute, glasses gleaming with firelight`, cam: C('push_in', { intensity: 0.8 }), look: 'cARCKHÉ-dramatico', dur: 2.0, cap: CAP('Mas tenho a mente.'), tout: { type: 'cut' } },
   { id: 's26', kind: 'black', cam: C('static', { breath: 0 }), look: 'noir-film', dur: 1.6, cap: TITLE('EM BREVE', '', '#cfd6df'), tout: { type: 'dip_to_black', duration: 0.4 } },
 
   // PREPARAÇÃO / UNIÃO
@@ -80,20 +80,20 @@ const SHOTS = [
   { id: 's40', prompt: `${VEN} and ${MOR} in a mid-air standoff, tiny clever dragon versus colossal dark dragon`, cam: C('truck', { direction: 'right', intensity: 1.2, amplitude: 'dramatico' }), look: 'acao-epico', dur: 1.2, tout: { type: 'cut' } },
   { id: 's41', kind: 'white', cam: C('static', { breath: 0 }), look: 'noir-film', dur: 0.15, tout: { type: 'cut' } },
   { id: 's42', prompt: `${MOR} defeated, falling backward into a sea of clouds, embers fading`, cam: C('push_in', { intensity: 0.9 }), look: 'acao-epico', dur: 1.2, tout: { type: 'cut' } },
-  { id: 's43', prompt: `close-up of ${VEN} exhausted, one glasses lens cracked, a tired triumphant smile`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 1.8, tout: { type: 'cut' } },
+  { id: 's43', prompt: `close-up of ${VEN} exhausted, one glasses lens cracked, a tired triumphant smile`, cam: C('push_in', { intensity: 0.7, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 1.8, tout: { type: 'cut' } },
   { id: 's44', prompt: `the dragons of ${KING} cheering as dawn breaks over the restored floating islands`, cam: C('crane', { intensity: 1.2, amplitude: 'dramatico' }), look: 'sonho-etereo', dur: 2.2, tout: { type: 'crossfade', duration: 0.5 } },
 
   // FINALE
   { id: 's45', prompt: 'a small bespectacled dragon rebuilding the great library, glowing books flying back onto shelves', cam: C('aerial', { intensity: 1.0 }), look: 'sonho-etereo', dur: 2.0, tout: { type: 'cut' } },
-  { id: 's46', prompt: `a tiny hatchling offering ${VEN} a brand new pair of round glasses, tender, warm light`, cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cinema-dramatico', dur: 2.2, cap: CAP('Nem sempre o herói tem as maiores garras.'), tout: { type: 'cut' } },
-  { id: 's47', prompt: `${VEN} looking to a bright horizon, wise and calm, new glasses on, breeze`, cam: C('static', { breath: 0.5 }), look: 'cinema-dramatico', dur: 2.2, tout: { type: 'dip_to_black', duration: 0.6 } },
+  { id: 's46', prompt: `a tiny hatchling offering ${VEN} a brand new pair of round glasses, tender, warm light`, cam: C('push_in', { intensity: 0.6, amplitude: 'sutil' }), look: 'cARCKHÉ-dramatico', dur: 2.2, cap: CAP('Nem sempre o herói tem as maiores garras.'), tout: { type: 'cut' } },
+  { id: 's47', prompt: `${VEN} looking to a bright horizon, wise and calm, new glasses on, breeze`, cam: C('static', { breath: 0.5 }), look: 'cARCKHÉ-dramatico', dur: 2.2, tout: { type: 'dip_to_black', duration: 0.6 } },
   { id: 's48', kind: 'ember', cam: C('push_in', { intensity: 0.5 }), look: 'acao-epico', dur: 4.0, cap: TITLE('A CHAMA DO SABER', 'AURÁLIS — Trailer Oficial'), tout: { type: 'dip_to_black', duration: 0.6 } },
   { id: 's49', kind: 'black', cam: C('static', { breath: 0 }), look: 'noir-film', dur: 2.6, cap: { kicker: 'simulação em fotos · IA', title: 'pixflow-trailer', position: 'center', align: 'center', accent: '#8a8f98' }, tout: { type: 'dip_to_black', duration: 0.6 } },
-  { id: 's50', kind: 'ember', cam: C('push_in', { intensity: 0.5, easing: 'ease_in_out' }), look: 'acao-epico', dur: 4.6, cap: { kicker: 'assista mais em', title: 'INEMA.CLUB', body: 'cursos · ferramentas · IA', position: 'center', align: 'center', accent: '#ffb347' }, tout: { type: 'cut' } },
+  { id: 's50', kind: 'ember', cam: C('push_in', { intensity: 0.5, easing: 'ease_in_out' }), look: 'acao-epico', dur: 4.6, cap: { kicker: 'assista mais em', title: 'ARCKHÉ AI', body: 'cursos · ferramentas · IA', position: 'center', align: 'center', accent: '#ffb347' }, tout: { type: 'cut' } },
 ];
 
 // ---------- imagens ----------
-const EMBER = 'dark cinematic background of glowing orange embers and floating sparks rising through black smoke, deep pure black background, atmospheric fire particles, no text, empty center';
+const EMBER = 'dark cARCKHÉtic background of glowing orange embers and floating sparks rising through black smoke, deep pure black background, atmospheric fire particles, no text, empty center';
 function solidColor(path, color) {
   if (existsSync(path)) return;
   const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `color=c=${color}:s=1280x720`, '-frames:v', '1', path]);
@@ -138,7 +138,7 @@ function buildYaml() {
 schema: pixflow.movie/v1
 meta: { title: A Chama do Saber, author: nmaldaner }
 output: { resolution: 1280x720, fps: 30, filename: ${PROJECT}.mp4 }
-defaults: { look: cinema-dramatico, transition_out: { type: cut } }
+defaults: { look: cARCKHÉ-dramatico, transition_out: { type: cut } }
 audio: { track: trilha.wav, volume: 0.92 }
 assets:
   images:

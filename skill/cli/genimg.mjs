@@ -1,8 +1,8 @@
-// Gera imagem via servidor inemaimg (flux2-klein por padrão).
+// Gera imagem via servidor ARCKHÉimg (flux2-klein por padrão).
 // Uso: node cli/genimg.mjs <saida.png> "<prompt>" [model] [WxH] [seed]
 import { writeFileSync } from 'node:fs';
 
-const URL = process.env.INEMAIMG_URL || 'http://localhost:8000';
+const URL = process.env.ARCKHÉIMG_URL || 'http://localhost:8000';
 
 export async function generateImage(outPath, prompt, { model = 'flux2-klein', width = 1280, height = 720, steps = 4, seed } = {}) {
   const body = { model, prompt, width, height, steps };
@@ -10,7 +10,7 @@ export async function generateImage(outPath, prompt, { model = 'flux2-klein', wi
   const res = await fetch(`${URL}/generate`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`inemaimg ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`ARCKHÉimg ${res.status}: ${await res.text()}`);
   const j = await res.json();
   if (!j.image) throw new Error('resposta sem campo image');
   writeFileSync(outPath, Buffer.from(j.image, 'base64'));

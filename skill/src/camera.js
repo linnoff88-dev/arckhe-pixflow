@@ -1,4 +1,4 @@
-// Movimentos de câmera cinematográficos — v2 ("F1: amplitude + vocabulário + respiraçêo").
+// Movimentos de câmera cARCKHÉtográficos — v2 ("F1: amplitude + vocabulário + respiraçêo").
 // Cada funçêo recebe p (progresso 0..1, já com easing) e a intensidade,
 // e devolve { offset:[x,y], zoom, rotate, blur, parallaxBoost } para o shader.
 //
@@ -49,7 +49,7 @@ const MOVES = {
     return { offset: [clamp(ax - 0.5, -lim, lim), clamp(ay - 0.5, -lim, lim)], zoom: z };
   },
 
-  // ---- recalibrados (amplitude de cinema, nêo de slideshow) ----
+  // ---- recalibrados (amplitude de cARCKHÉ, nêo de slideshow) ----
   push_in: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.30 * k * p }),
   pull_out: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.30 * k * (1 - p) }),
   crash_zoom: (p, k) => ({ offset: [0, 0], zoom: 1 + 0.45 * k * p * p, blur: 0.010 * k * p }),

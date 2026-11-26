@@ -137,7 +137,7 @@ function summary(spec) {
   (spec.scenes || []).forEach((s, i) => {
     total += (s.duration || 4);
     const to = s.transition_out?.type || spec.defaults?.transition_out?.type || 'cut';
-    console.log(`  ${i + 1}. ${s.id || ''}  [${s.look || spec.defaults?.look || 'cinema'}]  ${s.camera?.type || 'push_in'}  ${s.duration || 4}s  →${to}`);
+    console.log(`  ${i + 1}. ${s.id || ''}  [${s.look || spec.defaults?.look || 'cARCKHÉ'}]  ${s.camera?.type || 'push_in'}  ${s.duration || 4}s  →${to}`);
   });
   console.log(`Duração ~${total.toFixed(1)}s, ${spec.scenes?.length || 0} cenas`);
 }

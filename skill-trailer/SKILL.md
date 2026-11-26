@@ -1,6 +1,6 @@
 ---
 name: pixflow-trailer
-description: Transforma uma DECUPAGEM (lista de shots/planos com câmera, velocidade e mood — ex.: análise de um trailer) num TRAILER completo e narrado, sem IA de vídeo. Gera as imagens (flux2-klein), mapeia cada shot para os primitivos de câmera do pixflow-motion (movimento + intensidade + close + duraçêo + look + transiçêo), monta o movie spec + timeline, baixa/sintetiza música e SFX (inemavox/ffmpeg), adiciona narraçêo masculina (edge-tts) com ducking, e renderiza (pixflow-motion → MP4). Use quando o usuário der uma decupagem / "análise de trailer" / "lista de shots" / "recriar um trailer com imagens" / "trailer simulado em fotos" e quiser o vídeo pronto (com trilha e/ou narraçêo). Constrói POR CIMA da skill pixflow-motion.
+description: Transforma uma DECUPAGEM (lista de shots/planos com câmera, velocidade e mood — ex.: análise de um trailer) num TRAILER completo e narrado, sem IA de vídeo. Gera as imagens (flux2-klein), mapeia cada shot para os primitivos de câmera do pixflow-motion (movimento + intensidade + close + duraçêo + look + transiçêo), monta o movie spec + timeline, baixa/sintetiza música e SFX (ARCKHÉvox/ffmpeg), adiciona narraçêo masculina (edge-tts) com ducking, e renderiza (pixflow-motion → MP4). Use quando o usuário der uma decupagem / "análise de trailer" / "lista de shots" / "recriar um trailer com imagens" / "trailer simulado em fotos" e quiser o vídeo pronto (com trilha e/ou narraçêo). Constrói POR CIMA da skill pixflow-motion.
 ---
 
 # pixflow-trailer
@@ -14,9 +14,9 @@ description: Transforma uma DECUPAGEM (lista de shots/planos com câmera, veloci
 
 ## Pré-requisitos
 - Skill **pixflow-motion** instalada (`~/.claude/skills/pixflow-motion`) e suas deps (`npm install`, `check-deps`).
-- Servidor de imagem **flux2-klein** (`inemaimg`, `localhost:8000`) no ar.
+- Servidor de imagem **flux2-klein** (`ARCKHÉimg`, `localhost:8000`) no ar.
 - **ffmpeg** + **edge-tts** (`pip install edge-tts`) para áudio/narraçêo.
-- (Opcional) **inemavox** (`~/projetos/inemavox2/baixar_v1.py`) para baixar música/SFX royalty-free.
+- (Opcional) **ARCKHÉvox** (`~/projetos/ARCKHÉvox2/baixar_v1.py`) para baixar música/SFX royalty-free.
 
 ## Fluxo (o que fazer)
 1. **Leia a decupagem.** Identifique por shot: plano (wide/médio/close/extreme), câmera (dolly/tilt/pan/tracking/crane/handheld/push…), velocidade (lenta/média/rápida), mood, transiçêo, legendas/cartelas.
@@ -26,7 +26,7 @@ description: Transforma uma DECUPAGEM (lista de shots/planos com câmera, veloci
    - Repetições do roteiro: `reuse: '<id>'`.
    - **Sempre** dê `tout` (transition_out) a TODA cena (inclusive a última) — senêo o build quebra.
 4. **Rode** `node build.mjs` (gera imagens + yaml + timeline).
-5. **Áudio** com [`templates/gen-audio.mjs`](templates/gen-audio.mjs): baixa (via inemavox) ou aponta música + braam + whoosh em `assets/audio/{music,braam,whoosh}/video.mp3`; o script crava o braam nos marcos (clímax, cartela, flash) e whoosh nas viradas, mixa e normaliza → `trilha.wav`.
+5. **Áudio** com [`templates/gen-audio.mjs`](templates/gen-audio.mjs): baixa (via ARCKHÉvox) ou aponta música + braam + whoosh em `assets/audio/{music,braam,whoosh}/video.mp3`; o script crava o braam nos marcos (clímax, cartela, flash) e whoosh nas viradas, mixa e normaliza → `trilha.wav`.
    - **Pegadinha de SFX:** clipe de braam/whoosh é riser→impacto (pico no meio). Meça o pico (`volumedetect` em janelas de 1s) e alinhe `adelay = marco − tempo_do_pico`.
 6. **Renderize:** `node <skill>/cli/pixflow-motion.mjs render trailer.movie.yaml saida.mp4`. (≈ nº_frames; trailer de 2 min ≈ ~3900 frames ≈ 30–40 min.)
 7. **Narraçêo (opcional)** com [`templates/gen-narracao.mjs`](templates/gen-narracao.mjs): escreve falas curtas de trailer nos **vêos** (fora das legendas de diálogo), gera com **edge-tts `pt-BR-AntonioNeural`** (rate −10%, pitch −22Hz = grave), faz **ducking** (música cai ~10 dB sob a voz) e **re-muxa no MP4 sem re-render**.
