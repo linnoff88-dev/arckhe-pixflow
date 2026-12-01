@@ -11,7 +11,7 @@ Data da coleta: 2026-06-07. Navegaçêo real via navegador automatizado (agent-b
 
 ## 1. Screenshots salvos
 
-Todos em `/home/nmaldaner/projetos/pixflow/docs/screens/`:
+Todos em `/home/nmaldaner/projetos/arckhe-pixflow/docs/screens/`:
 
 | Arquivo | O que mostra |
 |---|---|
