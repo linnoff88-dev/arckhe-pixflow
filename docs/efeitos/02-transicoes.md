@@ -1,4 +1,4 @@
-# 02 — Transições CARCKHÉtográficas
+# 02 — Transições Cinematográficas
 
 > Família: Transiçêo · Ferramenta: Three.js/GLSL + Remotion · Dificuldade: 2-3 · Versêo: ambos
 > Volta para o [[00-INDEX]]
@@ -132,7 +132,7 @@ vec4 transition(vec2 uv){
 }
 ```
 
-**Dica look cARCKHÉ:** combine com um som de whoosh (a biblioteca de SFX do PixFlow tem isso; equivalente grátis em Mixkit). Use easing agressivo no `progress` (ex.: `power4.in` na entrada).
+**Dica look cinema:** combine com um som de whoosh (a biblioteca de SFX do PixFlow tem isso; equivalente grátis em Mixkit). Use easing agressivo no `progress` (ex.: `power4.in` na entrada).
 
 ## 5. Dissolve
 
@@ -220,7 +220,7 @@ ffmpeg -i a.mp4 -i b.mp4 -filter_complex \
 
 ---
 
-## Parâmetros e dicas "look cARCKHÉ"
+## Parâmetros e dicas "look cinema"
 
 | Transiçêo | Param-chave | Faixa | Look |
 |---|---|---|---|

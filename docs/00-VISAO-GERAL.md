@@ -2,14 +2,14 @@
 
 > **Doc-mestre.** Amarra toda a base de conhecimento deste projeto: o que o PixFlow oferece,
 > a cadeia de produçêo recomendada, e como usar a biblioteca de efeitos + padrões de prompt
-> para construir vídeos cARCKHÉtográficos a partir de imagens estáticas — **sem geradores de vídeo IA**.
+> para construir vídeos cinematográficos a partir de imagens estáticas — **sem geradores de vídeo IA**.
 
 ---
 
 ## 1. Objetivo
 
 Recriar a **qualidade de efeitos do PixFlow** (motion design, transições, grain de filme, glitch,
-parallax, color grade cARCKHÉ) usando **código aberto**, transformando **imagens estáticas em vídeos
+parallax, color grade cinema) usando **código aberto**, transformando **imagens estáticas em vídeos
 completos** com movimento e profundidade reais.
 
 - **v1 — Imagem estática:** foto/render (gerado no `flux2-klein`) → profundidade → parallax 2.5D + efeitos → MP4.
@@ -31,7 +31,7 @@ Três negócios em um, vendidos por assinatura ($15–30/mês). Detalhe em [`res
 | **Gen AI** | AI VibeFX, AI Voiceover, AI SFX | fora de escopo (usamos TTS/SFX próprios) |
 | **Plugins Adobe** | Motion Factory, PX-VHS, PX-CRT, PX-Glitch, TypeToon | `efeitos/07` (VHS/CRT), `02` (glitch), `06` (texto) |
 
-**Estilo visual deles:** retrô/analógico (VHS, CRT, film grain), cARCKHÉtográfico (títulos de filme),
+**Estilo visual deles:** retrô/analógico (VHS, CRT, film grain), cinematográfico (títulos de filme),
 sci-fi/HUD, glitch, tipografia cinética 3D, action VFX. Prints reais em [`screens/`](screens/) (14 telas).
 
 ---
@@ -47,13 +47,13 @@ IMAGEM (flux2-klein)
         ↓
   THREE.JS + GLSL  (motor visual)
    • parallax por displacement de UV (profundidade real)   → efeitos/01
-   • câmera cARCKHÉtográfica (push-in, dolly, orbit, Ken Burns 3D)
+   • câmera cinematográfica (push-in, dolly, orbit, Ken Burns 3D)
    • partículas (poeira / fumaça / bokeh / faíscas)         → efeitos/03
    • transições (glitch, RGB split, zoom blur, whip pan)    → efeitos/02
-   • grain de filme + LUT 3D (.cube) = color grade cARCKHÉ   → efeitos/04
+   • grain de filme + LUT 3D (.cube) = color grade cinema   → efeitos/04
    • light leaks (overlay ProRes via blend screen)          → efeitos/05
    • displacement / turbulência / distorçêo                 → efeitos/07
-   • texto cARCKHÉtográfico (GSAP / TextGeometry)            → efeitos/06
+   • texto cinematográfico (GSAP / TextGeometry)            → efeitos/06
         ↓
   REMOTION (orquestrador) — timeline, múltiplas cenas, sync com música (librosa → beats JSON)
         ↓
@@ -78,7 +78,7 @@ Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fo
 - `01-parallax-2.5d.md` — **núcleo**: depth map + displacement de UV + camera moves.
 - `02-transicoes.md` — glitch, RGB split, zoom blur, whip pan, dissolve, displacement.
 - `03-particulas-e-atmosfera.md` — poeira, fumaça, faíscas, bokeh; simular vs overlay.
-- `04-grain-luts-colorgrade.md` — grain procedural + LUT 3D .cube (color grade cARCKHÉ).
+- `04-grain-luts-colorgrade.md` — grain procedural + LUT 3D .cube (color grade cinema).
 - `05-light-leaks-overlays.md` — blend modes, light leaks (WebGL/FFmpeg/CSS), assets grátis.
 - `06-text-animation.md` — GSAP SplitText, kinetic typography, texto 3D.
 - `07-displacement-distorcao.md` — turbulência, heat haze, water ripple, dream warp, VHS/CRT.
@@ -87,7 +87,7 @@ Remotion (timeline) · FFmpeg (encode). **Blender headless** só para fumaça/fo
 - `00-INDEX.md` — lógica e ordem de uso (CENA → IMAGEM → MOVIMENTO).
 - `01-prompt-imagem-base.md` — template flux2-klein p/ imagens que animam bem em parallax + 7 exemplos.
 - `02-prompt-roteiro-de-movimento.md` — vocabulário de câmera/efeitos + o **movie spec** (contrato).
-- `03-prompt-look-presets.md` — 6 presets de look (cARCKHÉ, VHS, sci-fi, sonho, noir, açêo/épico).
+- `03-prompt-look-presets.md` — 6 presets de look (cinema, VHS, sci-fi, sonho, noir, açêo/épico).
 - `04-prompt-filme-completo.md` — meta-prompt: da ideia de filme → cenas → imagens → spec final.
 
 ### `screens/` — 14 prints reais do pixflow.net (referência visual).
@@ -119,7 +119,7 @@ A interface entre os padrões de prompt (hoje) e a skill executável (fase b). Y
 Com a base de conhecimento pronta (fase a, **concluída**), a fase (b) constrói a skill que **executa** a cadeia:
 
 - Recebe `movie spec` + imagens → roda Depth-Anything → renderiza Three.js/GLSL → orquestra no Remotion → encoda no FFmpeg.
-- Presets de look já mapeados (cARCKHÉ, VHS, sci-fi, sonho, noir, açêo).
+- Presets de look já mapeados (cinema, VHS, sci-fi, sonho, noir, açêo).
 - Exige instalar dependências pesadas (Node/Remotion, Python/Depth-Anything, FFmpeg) no ambiente.
 
 > Pendência registrada: iniciar a fase (b) quando o usuário aprovar a base atual.

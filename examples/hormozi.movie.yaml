@@ -10,7 +10,7 @@ output:
   filename: hormozi.mp4
 
 defaults:
-  look: cARCKHÉ-dramatico
+  look: cinema-dramatico
   transition_out:
     type: crossfade
     duration: 0.6
@@ -33,7 +33,7 @@ assets:
 scenes:
   - id: t01
     image: t01
-    look: cARCKHÉ-dramatico
+    look: cinema-dramatico
     duration: 4.5
     camera: { type: push_in, intensity: 1.0, easing: ease_in_out }
     caption: { number: 1, kicker: "Alex Hormozi · 12 lições", title: "Crie uma âncora cara", body: "Tenha um produto premium que você nem planeja vender — ele faz o pacote principal parecer barato." }
@@ -54,14 +54,14 @@ scenes:
 
   - id: t04
     image: t04
-    look: cARCKHÉ-dramatico
+    look: cinema-dramatico
     duration: 4.5
     camera: { type: pan, intensity: 1.0, direction: right }
     caption: { number: 4, kicker: "Confiança", title: "Prova > promessa", body: "Nêo diga que é o melhor. Mostre resultados reais: prints, antes/depois, números." }
 
   - id: t05
     image: t05
-    look: cARCKHÉ-dramatico
+    look: cinema-dramatico
     duration: 4.5
     camera: { type: push_in, intensity: 1.1 }
     caption: { number: 5, kicker: "Preço", title: "Suba os preços", body: "Menos 'sim', mas cada cliente vale mais — e vêm clientes melhores." }
@@ -96,7 +96,7 @@ scenes:
 
   - id: t10
     image: t10
-    look: cARCKHÉ-dramatico
+    look: cinema-dramatico
     duration: 4.5
     camera: { type: push_in, intensity: 1.1 }
     caption: { number: 10, kicker: "Foco", title: "Foco radical", body: "Abaixo de R$1M/ano: um canal, um avatar, um produto." }

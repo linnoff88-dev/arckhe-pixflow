@@ -58,8 +58,8 @@ Monte o prompt em inglês, nesta ordem. Cada bloco é um "slot" que você preenc
 | LENS / FOCUS | lente e profundidade de campo | `shot on 85mm`, `shallow depth of field`, `f/1.4 bokeh`, `wide 24mm` |
 | ATMOSPHERE / DEPTH CUES | **o que mais ajuda o depth map** | `atmospheric fog between layers`, `dust particles in the air`, `layered depth`, `aerial perspective` |
 | COLOR PALETTE | paleta / grade | `teal and orange grade`, `desaturated cool tones`, `warm amber` |
-| STYLE / MOOD | referência de estilo | `cARCKHÉtic`, `film still`, `anamorphic`, `moody` |
-| TECHNICAL | proporçêo e qualidade | `--ar 16:9`, `cARCKHÉtic composition`, `high detail` |
+| STYLE / MOOD | referência de estilo | `cinematic`, `film still`, `anamorphic`, `moody` |
+| TECHNICAL | proporçêo e qualidade | `--ar 16:9`, `cinematic composition`, `high detail` |
 
 ---
 
@@ -110,7 +110,7 @@ ela vai animar mal.
 [lighting description],
 shot on [lens], shallow depth of field, layered depth,
 [atmosphere / depth cues: fog, dust, aerial perspective],
-[color palette], cARCKHÉtic film still, strong sense of depth,
+[color palette], cinematic film still, strong sense of depth,
 --ar 16:9
 ```
 
@@ -124,7 +124,7 @@ a vast valley and distant mountains in the background fading into atmospheric ha
 golden hour backlight with volumetric god rays,
 shot on 35mm, shallow depth of field, layered depth,
 drifting dust particles in the air, aerial perspective,
-warm amber and teal grade, cARCKHÉtic film still, strong sense of depth,
+warm amber and teal grade, cinematic film still, strong sense of depth,
 --ar 16:9
 ```
 
@@ -135,7 +135,7 @@ warm amber and teal grade, cARCKHÉtic film still, strong sense of depth,
 Cada bloco já está estruturado para parallax (3 planos + névoa/DOF). Copie,
 ajuste o sujeito, mantenha as pistas de profundidade.
 
-### 6.1 CARCKHÉ dramático (cARCKHÉtic / film still)
+### 6.1 Cinema dramático (cinematic / film still)
 
 ```text
 a weathered fisherman looking out to sea,
@@ -145,7 +145,7 @@ a stormy horizon and distant lighthouse fading into mist in the background,
 dramatic overcast key light, soft rim light on the face,
 shot on 50mm, shallow depth of field, layered depth,
 sea spray and haze between the planes, aerial perspective,
-desaturated teal and steel-blue grade, anamorphic cARCKHÉtic film still,
+desaturated teal and steel-blue grade, anamorphic cinematic film still,
 strong sense of depth, high detail,
 --ar 2.39:1
 ```
@@ -175,7 +175,7 @@ a towering megacity skyline with holographic ads fading into smog in the backgro
 hard cyan key light and magenta rim light, volumetric neon glow,
 shot on 35mm, shallow depth of field, layered depth,
 heavy atmospheric smog and rain haze between the layers,
-electric teal and hot-magenta cyberpunk palette, cARCKHÉtic film still,
+electric teal and hot-magenta cyberpunk palette, cinematic film still,
 strong sense of depth, high detail,
 --ar 16:9
 ```
@@ -190,7 +190,7 @@ endless pastel cloudscape and a faint distant sun in the background,
 soft diffused glow, dreamy backlight, gentle bloom,
 shot on 85mm, very shallow depth of field, creamy bokeh, layered depth,
 floating glowing particles and soft mist between the planes,
-pale pink lavender and cream palette, ethereal cARCKHÉtic film still,
+pale pink lavender and cream palette, ethereal cinematic film still,
 strong sense of depth, soft focus,
 --ar 16:9
 ```
@@ -205,7 +205,7 @@ immense snow peaks and a sea of clouds in the background fading into aerial haze
 crisp morning sidelight, long shadows, volumetric god rays,
 shot on 24mm wide, deep but layered depth, leading lines,
 thin cloud mist drifting between the mountain layers, aerial perspective,
-cool blue-green with warm highlights, epic cARCKHÉtic film still,
+cool blue-green with warm highlights, epic cinematic film still,
 strong sense of depth, ultra detailed,
 --ar 2.39:1
 ```
@@ -220,7 +220,7 @@ a deep wet street with distant car headlights fading into fog in the background,
 single hard key light from the lamp, deep chiaroscuro shadows,
 shot on 40mm, shallow depth of field, layered depth,
 thick rolling fog between the planes, cigarette smoke curling,
-high-contrast black and white, film-noir cARCKHÉtic still,
+high-contrast black and white, film-noir cinematic still,
 strong sense of depth, heavy grain,
 --ar 2.39:1
 ```
@@ -235,7 +235,7 @@ distant armies and smoke columns fading into orange haze in the background,
 low-angle backlight, dramatic god rays through smoke,
 shot on 35mm, shallow depth of field, layered depth,
 floating embers, dust and smoke between the planes,
-warm orange and deep teal grade, epic cARCKHÉtic film still,
+warm orange and deep teal grade, epic cinematic film still,
 strong sense of depth, high detail,
 --ar 2.39:1
 ```

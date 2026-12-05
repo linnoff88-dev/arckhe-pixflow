@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Transforma imagens estáticas em filmes cARCKHÉtográficos (parallax 2.5D + efeitos) em código aberto, sem geradores de vídeo IA.",
+  "description": "Transforma imagens estáticas em filmes cinematográficos (parallax 2.5D + efeitos) em código aberto, sem geradores de vídeo IA.",
   "bin": {
     "pixflow-motion": "cli/pixflow-motion.mjs"
   },

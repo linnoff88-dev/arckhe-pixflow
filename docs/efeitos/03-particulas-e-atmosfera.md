@@ -7,7 +7,7 @@
 
 Camada de partículas e clima sobre a cena: **poeira** flutuando na luz, **fumaça leve**, **faíscas**, **bokeh** (pontos de luz desfocados). É o que dá "ar" e profundidade a um plano de [[01-parallax-2.5d]], fazendo a imagem respirar.
 
-**Recria do PixFlow:** Sahara Dust, Sand & Dust Particles, Magical Particle Elements, Action FX (fumaça/faíscas), e os atmosféricos dos templates cARCKHÉtográficos.
+**Recria do PixFlow:** Sahara Dust, Sand & Dust Particles, Magical Particle Elements, Action FX (fumaça/faíscas), e os atmosféricos dos templates cinematográficos.
 
 ## Técnica geral
 
@@ -187,7 +187,7 @@ ffmpeg -i cena.mp4 -i fumaca_prores.mov -filter_complex \
 
 ---
 
-## Dicas "look cARCKHÉ"
+## Dicas "look cinema"
 
 - **Profundidade vende.** Varie tamanho e opacidade por `z` — partículas próximas maiores e desfocadas, distantes pequenas e nítidas. Sem isso, vira "chuva de pixels" plana.
 - **Pouca opacidade, muita quantidade.** Poeira boa é quase invisível individualmente; o conjunto é que dá atmosfera.

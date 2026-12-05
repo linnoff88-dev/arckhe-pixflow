@@ -1,14 +1,14 @@
 ---
 name: pixflow-motion
-description: Transforma IMAGENS ESTÁTICAS em FILMES cARCKHÉtográficos (parallax 2.5D real + grain/LUT/vinheta/aberraçêo/bloom + movimentos de câmera + transições) em CÓDIGO ABERTO, SEM geradores de vídeo IA. Use SEMPRE que o usuário quiser "transformar imagem em vídeo", "dar movimento a uma foto", "parallax 2.5D", "filme a partir de imagens", "ken burns cARCKHÉtográfico", "vídeo sem IA / determinístico", ou der uma ou mais imagens (ex.: geradas no flux2-klein) e quiser um vídeo com profundidade e efeitos. Consome um "movie spec" YAML (pixflow.movie/v1). Pipeline: Depth-Anything-V2 (depth) → Three.js/WebGL+GLSL (parallax+efeitos) → Remotion → FFmpeg → MP4.
+description: Transforma IMAGENS ESTÁTICAS em FILMES cinematográficos (parallax 2.5D real + grain/LUT/vinheta/aberraçêo/bloom + movimentos de câmera + transições) em CÓDIGO ABERTO, SEM geradores de vídeo IA. Use SEMPRE que o usuário quiser "transformar imagem em vídeo", "dar movimento a uma foto", "parallax 2.5D", "filme a partir de imagens", "ken burns cinematográfico", "vídeo sem IA / determinístico", ou der uma ou mais imagens (ex.: geradas no flux2-klein) e quiser um vídeo com profundidade e efeitos. Consome um "movie spec" YAML (pixflow.movie/v1). Pipeline: Depth-Anything-V2 (depth) → Three.js/WebGL+GLSL (parallax+efeitos) → Remotion → FFmpeg → MP4.
 ---
 
 # pixflow-motion
 
-Render determinístico de **imagem estática → filme** com profundidade real e efeitos de cARCKHÉ, sem IA de vídeo.
+Render determinístico de **imagem estática → filme** com profundidade real e efeitos de cinema, sem IA de vídeo.
 
 ## Quando usar
-- Há uma ou mais imagens (foto/render, ex.: flux2-klein) e o usuário quer um **vídeo cARCKHÉtográfico**.
+- Há uma ou mais imagens (foto/render, ex.: flux2-klein) e o usuário quer um **vídeo cinematográfico**.
 - Pedem **parallax 2.5D**, **Ken Burns**, "dar vida à imagem", "filme de fotos", "sem Runway/Kling/Sora".
 
 ## Pré-requisitos (uma vez)
@@ -46,7 +46,7 @@ pixflow-motion render   <spec.yaml> [out.mp4] [--fast] [--gl=angle|swangle|egl]
 schema: pixflow.movie/v1
 output: { resolution: 1920x1080, fps: 30, filename: out.mp4 }
 defaults:
-  look: cARCKHÉ-dramatico
+  look: cinema-dramatico
   transition_out: { type: crossfade, duration: 0.6 }
 assets:
   images:
@@ -54,7 +54,7 @@ assets:
 scenes:
   - id: abertura
     image: cena1
-    look: cARCKHÉ-dramatico        # cARCKHÉ-dramatico | sci-fi-cyberpunk | noir-film | retro-vhs | sonho-etereo | acao-epico
+    look: cinema-dramatico        # cinema-dramatico | sci-fi-cyberpunk | noir-film | retro-vhs | sonho-etereo | acao-epico
     duration: 4
     camera: { type: push_in, intensity: 1.0, easing: ease_in_out }  # push_in|pull_out|ken_burns|pan|dolly|orbit|float|handheld|static
     duration_mode: flexible       # flexible (default) | locked (beat_sync ignora)

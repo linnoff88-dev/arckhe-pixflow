@@ -5,10 +5,10 @@
 
 ## O que é
 
-Duas camadas que dêo o "look cARCKHÉ" final a qualquer plano:
+Duas camadas que dêo o "look cinema" final a qualquer plano:
 
 1. **Grêo de filme** — ruído sutil animado que quebra o digital "limpo demais" e dá textura de película.
-2. **Color grade via LUT 3D** — um Look-Up Table mapeia cada cor de entrada para uma cor de saída, aplicando paletas cARCKHÉtográficas (teal & orange, vintage, frio, etc.).
+2. **Color grade via LUT 3D** — um Look-Up Table mapeia cada cor de entrada para uma cor de saída, aplicando paletas cinematográficas (teal & orange, vintage, frio, etc.).
 
 **Recria do PixFlow:** Film Emulation Pro, Kodak/Fuji Film looks, grêo de filme dos packs retrô, e os **1000+ Color LUTs** vendidos no site.
 
@@ -148,7 +148,7 @@ O Three.js traz `LUTPass` + loaders de `.cube`/`.3dl`. Carrega a LUT, joga no co
 import { LUTPass } from 'three/addons/postprocessing/LUTPass.js';
 import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
 
-new LUTCubeLoader().load('cARCKHÉtic_teal_orange.cube', (result) => {
+new LUTCubeLoader().load('cinematic_teal_orange.cube', (result) => {
   const lutPass = new LUTPass({ lut: result.texture3D, intensity: 0.9 });
   composer.addPass(lutPass);     // adicione APÓS o grêo? nêo: LUT antes, grêo por último
 });
@@ -249,7 +249,7 @@ Para web rápida, sem LUT: filtros encadeados imitam um look (grosseiro, mas ser
 
 | Fonte | O que tem |
 |---|---|
-| **FILM CRUX** (filmcrux.com/blog/free-film-resources) | Pacote de LUTs cARCKHÉtográficas grátis |
+| **FILM CRUX** (filmcrux.com/blog/free-film-resources) | Pacote de LUTs cinematográficas grátis |
 | **No Film School** (nofilmschool.com/free-film-assets) | Coletâneas de LUTs e assets |
 | **Motion Array** (motionarray.com) | LUTs no tier gratuito |
 | Lista completa | `research/02-tecnicas-e-acesso.md` |
@@ -258,7 +258,7 @@ Formato `.cube` é texto puro e portável — funciona em DaVinci, Premiere, FFm
 
 ---
 
-## Dicas "look cARCKHÉ"
+## Dicas "look cinema"
 
 - **Ordem:** color grade (LUT) primeiro, **grêo por último**. Grêo sobre imagem já corrigida = película; LUT sobre grêo = errado, achata o ruído.
 - **Intensidade da LUT < 1.0.** Aplicar a 100% costuma exagerar. 0.7–0.9 dá look profissional. Use `uIntensity`/`all_opacity`.

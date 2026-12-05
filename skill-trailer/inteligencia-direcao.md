@@ -82,7 +82,7 @@ Cada eixo da descriçêo controla um parâmetro. **Combine os três:**
 | maravilha, belo, sereno, sonho | `sonho-etereo` |
 | subaquático, tecnológico, espaço, frio | `sci-fi-cyberpunk` |
 | açêo, batalha, fogo, destruiçêo, épico | `acao-epico` |
-| emoçêo, rosto, íntimo, dramático | `cARCKHÉ-dramatico` |
+| emoçêo, rosto, íntimo, dramático | `cinema-dramatico` |
 | texto/preto, cartela sóbria | `noir-film` |
 | flashback, etéreo suave | `sonho-etereo` |
 

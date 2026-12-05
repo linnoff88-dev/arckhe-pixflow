@@ -3,7 +3,7 @@
 # PixFlow → Filmes a partir de imagens estáticas (código aberto, sem IA de vídeo)
 
 Recria a qualidade de efeitos do [PixFlow](https://pixflow.net) em **código aberto**, transformando
-**imagens estáticas em vídeos carckhetográficos** — parallax 2.5D real, grain, color grade, vinheta,
+**imagens estáticas em vídeos cinematográficos** — parallax 2.5D real, grain, color grade, vinheta,
 aberração cromática, bloom, movimentos de câmera e transições — **sem usar geradores de vídeo por IA**
 (Runway/Kling/Sora). Todo o movimento é construído programaticamente e o render é determinístico.
 
@@ -35,7 +35,7 @@ node cli/pixflow-motion.mjs render ../examples/demo.movie.yaml ../examples/demo.
 ```
 
 - **Depth sem torch:** roda Depth-Anything-V2-small via transformers.js (onnxruntime).
-- **Looks** (donos das intensidades): `carckhe-dramatico`, `sci-fi-cyberpunk`, `noir-film`, `retro-vhs`, `sonho-etereo`, `acao-epico`.
+- **Looks** (donos das intensidades): `cinema-dramatico`, `sci-fi-cyberpunk`, `noir-film`, `retro-vhs`, `sonho-etereo`, `acao-epico`.
 - **Câmera:** `push_in`, `pull_out`, `ken_burns`, `pan`, `dolly`, `orbit`, `float`, `handheld`, `static`.
 - **Transições:** `cut`, `crossfade`, `dip_to_black`.
 - **Legendas:** bloco `caption` por cena (kicker/título/corpo), animadas.
@@ -44,7 +44,7 @@ Detalhes e o schema do movie spec: [`skill/SKILL.md`](skill/SKILL.md).
 
 ## O que o `pixflow-motion` faz sozinho (e o que não faz)
 
-Dado **imagens + um movie spec (YAML)**, ele monta o **filme carckhetográfico**. Ele **não** inventa o conteúdo —
+Dado **imagens + um movie spec (YAML)**, ele monta o **filme cinematográfico**. Ele **não** inventa o conteúdo —
 é o **estágio final de render**, não a fábrica inteira.
 
 **Faz automaticamente** (você dá imagens + spec):
@@ -63,7 +63,7 @@ Dado **imagens + um movie spec (YAML)**, ele monta o **filme carckhetográfico**
 - ❌ **Não tem texto cinético nem ilustração de tópico** (camadas 2 e 3) — legenda é um fade só.
 - ❌ **Não planeja** (gancho, estrutura, tópicos) nem confere se a imagem combina com o conceito.
 
-> Resumo: você entrega **imagens + o "roteiro de movimento" (spec)** → ele entrega um **vídeo com cara de carckhe**.
+> Resumo: você entrega **imagens + o "roteiro de movimento" (spec)** → ele entrega um **vídeo com cara de cinema**.
 > Tudo que vem **antes** (ideia → roteiro → imagens → narração) é o que o **`videoprodutor`** orquestra usando as outras peças.
 
 ## Ambiente
@@ -78,7 +78,7 @@ sozinho — a CLI reusa um Chromium do Playwright automaticamente (ou defina `PI
 
 Para as **camadas 2 e 3** (texto cinético e ilustração de tópico) que o PixFlow **não** faz, o ecossistema
 usa os [**remotion-templates**](https://github.com/linnoff88-dev/arckhe-remotion-templates) — par complementar perfeito
-(mesmo motor Remotion no pipeline): o PixFlow entrega o fundo carckhe; os templates desenham texto/dados por
+(mesmo motor Remotion no pipeline): o PixFlow entrega o fundo cinema; os templates desenham texto/dados por
 cima. Quem costura os dois é o [`videoprodutor`](https://github.com/linnoff88-dev/arckhe-skill-videoprodutor).
 Comparação em [`docs/research/04-ecossistema.md`](docs/research/04-ecossistema.md); padrão de interoperação em
 [`docs/padroes/01-padrao-geral.md`](docs/padroes/01-padrao-geral.md).

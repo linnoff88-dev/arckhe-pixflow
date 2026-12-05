@@ -12,7 +12,7 @@ output:
   filename: demo.mp4
 
 defaults:
-  look: cARCKHÉ-dramatico
+  look: cinema-dramatico
   transition_out:
     type: crossfade
     duration: 0.6
@@ -21,15 +21,15 @@ assets:
   images:
     - id: cena1
       file: assets/cena1.png
-      prompt: "epic mountain valley at golden hour, layered depth, atmospheric haze, cARCKHÉtic"
+      prompt: "epic mountain valley at golden hour, layered depth, atmospheric haze, cinematic"
     - id: cena2
       file: assets/cena2.png
-      prompt: "cold blue mountain lake at dawn, deep layers, fog, cARCKHÉtic"
+      prompt: "cold blue mountain lake at dawn, deep layers, fog, cinematic"
 
 scenes:
   - id: abertura
     image: cena1
-    look: cARCKHÉ-dramatico
+    look: cinema-dramatico
     duration: 4
     camera: { type: push_in, intensity: 1.0, easing: ease_in_out }
     transition_out: { type: crossfade, duration: 0.6 }

@@ -26,7 +26,7 @@ No movie spec, use `look: <id-do-preset>`. Os campos do preset preenchem os
 
 | `look` (id) | Vibe | LUT base | Câmera típica |
 |---|---|---|---|
-| `cARCKHÉ-dramatico` | filme premiado, sóbrio | `teal_orange.cube` | push_in / pull_out lento |
+| `cinema-dramatico` | filme premiado, sóbrio | `teal_orange.cube` | push_in / pull_out lento |
 | `retro-vhs` | fita VHS / CRT anos 80 | `vhs_faded.cube` | ken_burns + handheld |
 | `sci-fi-cyberpunk` | neon, chuva, HUD | `neon_night.cube` | orbit / push_in |
 | `sonho-etereo` | onírico, suave, bloom | `pastel_dream.cube` | float / pull_out |
@@ -35,19 +35,19 @@ No movie spec, use `look: <id-do-preset>`. Os campos do preset preenchem os
 
 ---
 
-## 1. `cARCKHÉ-dramatico`
+## 1. `cinema-dramatico`
 
-**Vibe:** look de cARCKHÉ sóbrio, contraste controlado, pele natural, teal nas
+**Vibe:** look de cinema sóbrio, contraste controlado, pele natural, teal nas
 sombras e laranja nos médios. O "default seguro".
 
 **Prompt de imagem (base):** use o exemplo 6.1 de `01-prompt-imagem-base.md`.
-Modificadores-chave: `anamorphic cARCKHÉtic film still`, `shallow depth of field`,
+Modificadores-chave: `anamorphic cinematic film still`, `shallow depth of field`,
 `atmospheric haze`, `--ar 2.39:1`.
 
 **Bloco de preset (cole em `defaults` ou aplique por cena):**
 
 ```yaml
-look: cARCKHÉ-dramatico
+look: cinema-dramatico
 effects:
   - { effect: lut, name: "teal_orange.cube", mix: 0.8 }
   - { effect: grain, intensity: 0.25, size: 1.2 }

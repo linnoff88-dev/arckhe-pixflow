@@ -1,4 +1,4 @@
-# Cadeia de Producao Recomendada — PixFlow (imagem estatica → video cARCKHÉtografico)
+# Cadeia de Producao Recomendada — PixFlow (imagem estatica → video cinematografico)
 
 > Data: 2026-06-07 | Escopo: sem IA generativa de video (sem Runway/Kling/Sora)
 
@@ -14,7 +14,7 @@
 | **Particulas / fumaca** | Bom via Canvas/p5 | Bom via Canvas | EXCELENTE (GPU, 1M+ particulas) | Nao | Excelente (Cycles) | Excelente |
 | **Light leaks / grain** | Bom (overlay video/CSS) | Bom (overlay) | EXCELENTE (GLSL fragment shader) | Bom (overlay+filtros) | Excelente (compositor) | Excelente |
 | **Color grade / LUT** | Limitado (CSS filter) | Limitado | EXCELENTE (GLSL LUT 3D) | Excelente (lut3d filter) | Excelente (compositor) | Excelente |
-| **Transicoes cARCKHÉtograficas** | Muito Bom (interpolacao React) | Bom (GSAP) | Excelente (shader transitions) | Basico (xfade) | Bom | Excelente |
+| **Transicoes cinematograficas** | Muito Bom (interpolacao React) | Bom (GSAP) | Excelente (shader transitions) | Basico (xfade) | Bom | Excelente |
 | **Camera moves / Ken Burns** | Bom (interpolacao) | Bom (CSS transform) | EXCELENTE (matriz de camera + parallax) | Funcional (zoompan) | Excelente | Excelente |
 | **Sincronia com audio** | Muito Bom (nativo, useCurrentFrame) | Manual / GSAP | Manual (precisa calcular BPM) | Manual (timestamps) | Bom (VSE) | Excelente |
 | **Render headless Linux** | Sim (Chrome headless) | Sim (Puppeteer) | Sim (headless-gl OU Puppeteer+Chrome) | Nativo | NATIVO (blender -b) | NAO DISPONIVEL |
@@ -49,7 +49,7 @@ Referencia tecnica: a tecnica e identica ao demo Codrops "WebGPU Scanning Effect
 **Melhor: Three.js (BufferGeometry + ShaderMaterial) ou Blender (Cycles particle system)**
 
 - Three.js: 500k+ particulas em tempo real, render headless via headless-gl ou Puppeteer+Chrome-for-Testing com GPU
-- Blender: qualidade cARCKHÉtografica (volume scatter, smoke sim) mas render lento
+- Blender: qualidade cinematografica (volume scatter, smoke sim) mas render lento
 
 #### Light leaks / grain / LUT
 
@@ -59,7 +59,7 @@ Referencia tecnica: a tecnica e identica ao demo Codrops "WebGPU Scanning Effect
 - LUT: textura 3D 64x64x64 carregada como `DataTexture3D`, sampling no fragment shader — implementacao identica ao DaVinci Resolve internamente
 - Light leaks: arquivos ProRes reais (como os do PixFlow) em modo `screen` ou `add` no compositor — Blender VSE ou FFmpeg `blend=screen` overlay
 
-#### Transicoes cARCKHÉtograficas
+#### Transicoes cinematograficas
 
 **Melhor: Three.js shaders + Remotion (timing/sequenciamento)**
 
@@ -71,7 +71,7 @@ Referencia tecnica: a tecnica e identica ao demo Codrops "WebGPU Scanning Effect
 
 **FFmpeg `zoompan`**: funcional para Ken Burns simples. Limitacao: interpolacao linear apenas, sem easing, sem parallax.
 
-**Three.js**: camera virtual com `lerp` / `slerp`, easing customizado, parallax por camada — qualidade cARCKHÉtografica real.
+**Three.js**: camera virtual com `lerp` / `slerp`, easing customizado, parallax por camada — qualidade cinematografica real.
 
 **Blender**: camera animation curves com bezier — qualidade maxima, mas pipeline mais pesado.
 
@@ -118,7 +118,7 @@ Remotion como camada de sequenciamento — gerencia timing, audio sync, composic
 | Ken Burns com easing customizado, sem parallax | Remotion + CSS transform |
 | Parallax 2.5D real a partir de foto | Three.js + GLSL + Depth-Anything-V2 |
 | Particulas em grande quantidade | Three.js BufferGeometry ShaderMaterial |
-| Grain cARCKHÉtografico + LUT 3D | Three.js GLSL |
+| Grain cinematografico + LUT 3D | Three.js GLSL |
 | Light leaks organicos (look de pelicula) | Overlay ProRes via FFmpeg blend=screen |
 | Sincronia com batida musical | Remotion (useCurrentFrame + beat JSON) |
 | Fumaca / volume scatter realista | Blender Cycles (pipeline separado) |
